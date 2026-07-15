@@ -1,0 +1,608 @@
+{
+  "_comment": "D&D 5e class data. spell_slots arrays: index = level-1 (0-based). Each entry: [1st,2nd,3rd,4th,5th,6th,7th,8th,9th]",
+
+  "spell_tables": {
+    "full_caster": [
+      [2,0,0,0,0,0,0,0,0],
+      [3,0,0,0,0,0,0,0,0],
+      [4,2,0,0,0,0,0,0,0],
+      [4,3,0,0,0,0,0,0,0],
+      [4,3,2,0,0,0,0,0,0],
+      [4,3,3,0,0,0,0,0,0],
+      [4,3,3,1,0,0,0,0,0],
+      [4,3,3,2,0,0,0,0,0],
+      [4,3,3,3,1,0,0,0,0],
+      [4,3,3,3,2,0,0,0,0],
+      [4,3,3,3,2,1,0,0,0],
+      [4,3,3,3,2,1,0,0,0],
+      [4,3,3,3,2,1,1,0,0],
+      [4,3,3,3,2,1,1,0,0],
+      [4,3,3,3,2,1,1,1,0],
+      [4,3,3,3,2,1,1,1,0],
+      [4,3,3,3,2,1,1,1,1],
+      [4,3,3,3,3,1,1,1,1],
+      [4,3,3,3,3,2,1,1,1],
+      [4,3,3,3,3,2,2,1,1]
+    ],
+    "half_caster": [
+      null,
+      [2,0,0,0,0],
+      [3,0,0,0,0],
+      [3,0,0,0,0],
+      [4,2,0,0,0],
+      [4,2,0,0,0],
+      [4,3,0,0,0],
+      [4,3,0,0,0],
+      [4,3,2,0,0],
+      [4,3,2,0,0],
+      [4,3,3,0,0],
+      [4,3,3,0,0],
+      [4,3,3,1,0],
+      [4,3,3,1,0],
+      [4,3,3,2,0],
+      [4,3,3,2,0],
+      [4,3,3,3,1],
+      [4,3,3,3,1],
+      [4,3,3,3,2],
+      [4,3,3,3,2]
+    ],
+    "warlock_pact": [
+      {"slots": 1, "slot_level": 1, "invocations": 0},
+      {"slots": 2, "slot_level": 1, "invocations": 2},
+      {"slots": 2, "slot_level": 2, "invocations": 2},
+      {"slots": 2, "slot_level": 2, "invocations": 2},
+      {"slots": 2, "slot_level": 3, "invocations": 3},
+      {"slots": 2, "slot_level": 3, "invocations": 3},
+      {"slots": 2, "slot_level": 4, "invocations": 4},
+      {"slots": 2, "slot_level": 4, "invocations": 4},
+      {"slots": 2, "slot_level": 5, "invocations": 5},
+      {"slots": 2, "slot_level": 5, "invocations": 5},
+      {"slots": 3, "slot_level": 5, "invocations": 5},
+      {"slots": 3, "slot_level": 5, "invocations": 6},
+      {"slots": 3, "slot_level": 5, "invocations": 6},
+      {"slots": 3, "slot_level": 5, "invocations": 6},
+      {"slots": 3, "slot_level": 5, "invocations": 7},
+      {"slots": 3, "slot_level": 5, "invocations": 7},
+      {"slots": 4, "slot_level": 5, "invocations": 7},
+      {"slots": 4, "slot_level": 5, "invocations": 8},
+      {"slots": 4, "slot_level": 5, "invocations": 8},
+      {"slots": 4, "slot_level": 5, "invocations": 8}
+    ]
+  },
+
+  "classes": {
+
+    "barbarian": {
+      "name": { "en": "Barbarian", "it": "Barbaro", "es": "Bárbaro", "fr": "Barbare", "de": "Barbar" },
+      "hit_die": 12,
+      "primary_ability": "Strength",
+      "saving_throws": ["Strength", "Constitution"],
+      "spellcasting": null,
+      "proficiencies": {
+        "armor": ["Light armor", "Medium armor", "Shields"],
+        "weapons": ["Simple weapons", "Martial weapons"],
+        "tools": [],
+        "skills_count": 2,
+        "skills_choices": ["Animal Handling","Athletics","Intimidation","Nature","Perception","Survival"]
+      },
+      "resources": {
+        "rages":       [2,2,3,3,3,4,4,4,4,4,4,5,5,5,5,5,6,6,6,"Unlimited"],
+        "rage_damage": [2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,4,4,4,4,4]
+      },
+      "features_by_level": {
+        "1":  ["Rage","Unarmored Defense"],
+        "2":  ["Reckless Attack","Danger Sense"],
+        "3":  ["Primal Path"],
+        "4":  ["Ability Score Improvement"],
+        "5":  ["Extra Attack","Fast Movement"],
+        "6":  ["Path Feature"],
+        "7":  ["Feral Instinct"],
+        "8":  ["Ability Score Improvement"],
+        "9":  ["Brutal Critical (1 die)"],
+        "10": ["Path Feature"],
+        "11": ["Relentless Rage"],
+        "12": ["Ability Score Improvement"],
+        "13": ["Brutal Critical (2 dice)"],
+        "14": ["Path Feature"],
+        "15": ["Persistent Rage"],
+        "16": ["Ability Score Improvement"],
+        "17": ["Brutal Critical (3 dice)"],
+        "18": ["Indomitable Might"],
+        "19": ["Ability Score Improvement"],
+        "20": ["Primal Champion"]
+      }
+    },
+
+    "bard": {
+      "name": { "en": "Bard", "it": "Bardo", "es": "Bardo", "fr": "Barde", "de": "Barde" },
+      "hit_die": 8,
+      "primary_ability": "Charisma",
+      "saving_throws": ["Dexterity", "Charisma"],
+      "spellcasting": {
+        "type": "full",
+        "ability": "Charisma",
+        "slot_table": "full_caster",
+        "cantrips_known": [2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4],
+        "spells_known":   [4,5,6,7,8,9,10,11,12,14,15,15,16,18,19,19,20,22,22,22],
+        "prepares": false,
+        "ritual_casting": true
+      },
+      "proficiencies": {
+        "armor": ["Light armor"],
+        "weapons": ["Simple weapons","Hand crossbows","Longswords","Rapiers","Shortswords"],
+        "tools": ["3 musical instruments of your choice"],
+        "skills_count": 3,
+        "skills_choices": "any"
+      },
+      "features_by_level": {
+        "1":  ["Spellcasting","Bardic Inspiration (d6)"],
+        "2":  ["Jack of All Trades","Song of Rest (d6)"],
+        "3":  ["Bard College","Expertise"],
+        "4":  ["Ability Score Improvement"],
+        "5":  ["Bardic Inspiration (d8)","Font of Inspiration"],
+        "6":  ["Countercharm","Bard College Feature"],
+        "7":  [],
+        "8":  ["Ability Score Improvement"],
+        "9":  ["Song of Rest (d8)"],
+        "10": ["Bardic Inspiration (d10)","Expertise","Magical Secrets"],
+        "11": [],
+        "12": ["Ability Score Improvement"],
+        "13": ["Song of Rest (d10)"],
+        "14": ["Magical Secrets","Bard College Feature"],
+        "15": ["Bardic Inspiration (d12)"],
+        "16": ["Ability Score Improvement"],
+        "17": ["Song of Rest (d12)"],
+        "18": ["Magical Secrets"],
+        "19": ["Ability Score Improvement"],
+        "20": ["Superior Inspiration"]
+      }
+    },
+
+    "cleric": {
+      "name": { "en": "Cleric", "it": "Chierico", "es": "Clérigo", "fr": "Clerc", "de": "Kleriker" },
+      "hit_die": 8,
+      "primary_ability": "Wisdom",
+      "saving_throws": ["Wisdom", "Charisma"],
+      "spellcasting": {
+        "type": "full",
+        "ability": "Wisdom",
+        "slot_table": "full_caster",
+        "cantrips_known": [3,3,3,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5],
+        "spells_known": null,
+        "prepares": true,
+        "prepare_formula": "Wisdom modifier + cleric level",
+        "ritual_casting": true
+      },
+      "proficiencies": {
+        "armor": ["Light armor","Medium armor","Shields"],
+        "weapons": ["Simple weapons"],
+        "tools": [],
+        "skills_count": 2,
+        "skills_choices": ["History","Insight","Medicine","Persuasion","Religion"]
+      },
+      "features_by_level": {
+        "1":  ["Spellcasting","Divine Domain"],
+        "2":  ["Channel Divinity (1/rest)","Divine Domain Feature"],
+        "3":  [],
+        "4":  ["Ability Score Improvement"],
+        "5":  ["Destroy Undead (CR 1/2)"],
+        "6":  ["Channel Divinity (2/rest)","Divine Domain Feature"],
+        "7":  [],
+        "8":  ["Ability Score Improvement","Destroy Undead (CR 1)","Divine Domain Feature"],
+        "9":  [],
+        "10": ["Divine Intervention"],
+        "11": ["Destroy Undead (CR 2)"],
+        "12": ["Ability Score Improvement"],
+        "13": [],
+        "14": ["Destroy Undead (CR 3)"],
+        "15": [],
+        "16": ["Ability Score Improvement"],
+        "17": ["Destroy Undead (CR 4)","Divine Domain Feature"],
+        "18": ["Channel Divinity (3/rest)"],
+        "19": ["Ability Score Improvement"],
+        "20": ["Divine Intervention Improvement"]
+      }
+    },
+
+    "druid": {
+      "name": { "en": "Druid", "it": "Druido", "es": "Druida", "fr": "Druide", "de": "Druide" },
+      "hit_die": 8,
+      "primary_ability": "Wisdom",
+      "saving_throws": ["Intelligence", "Wisdom"],
+      "spellcasting": {
+        "type": "full",
+        "ability": "Wisdom",
+        "slot_table": "full_caster",
+        "cantrips_known": [2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4],
+        "spells_known": null,
+        "prepares": true,
+        "prepare_formula": "Wisdom modifier + druid level",
+        "ritual_casting": true
+      },
+      "proficiencies": {
+        "armor": ["Light armor","Medium armor","Shields (non-metal)"],
+        "weapons": ["Clubs","Daggers","Darts","Javelins","Maces","Quarterstaffs","Scimitars","Sickles","Slings","Spears"],
+        "tools": ["Herbalism kit"],
+        "skills_count": 2,
+        "skills_choices": ["Arcana","Animal Handling","Insight","Medicine","Nature","Perception","Religion","Survival"]
+      },
+      "features_by_level": {
+        "1":  ["Druidic","Spellcasting"],
+        "2":  ["Wild Shape","Druid Circle"],
+        "3":  [],
+        "4":  ["Wild Shape Improvement","Ability Score Improvement"],
+        "5":  [],
+        "6":  ["Druid Circle Feature"],
+        "7":  [],
+        "8":  ["Wild Shape Improvement","Ability Score Improvement"],
+        "9":  [],
+        "10": ["Druid Circle Feature"],
+        "11": [],
+        "12": ["Ability Score Improvement"],
+        "13": [],
+        "14": ["Druid Circle Feature"],
+        "15": [],
+        "16": ["Ability Score Improvement"],
+        "17": [],
+        "18": ["Timeless Body","Beast Spells"],
+        "19": ["Ability Score Improvement"],
+        "20": ["Archdruid"]
+      }
+    },
+
+    "fighter": {
+      "name": { "en": "Fighter", "it": "Guerriero", "es": "Guerrero", "fr": "Guerrier", "de": "Kämpfer" },
+      "hit_die": 10,
+      "primary_ability": "Strength or Dexterity",
+      "saving_throws": ["Strength", "Constitution"],
+      "spellcasting": null,
+      "proficiencies": {
+        "armor": ["All armor","Shields"],
+        "weapons": ["Simple weapons","Martial weapons"],
+        "tools": [],
+        "skills_count": 2,
+        "skills_choices": ["Acrobatics","Animal Handling","Athletics","History","Insight","Intimidation","Perception","Survival"]
+      },
+      "features_by_level": {
+        "1":  ["Fighting Style","Second Wind"],
+        "2":  ["Action Surge (1 use)"],
+        "3":  ["Martial Archetype"],
+        "4":  ["Ability Score Improvement"],
+        "5":  ["Extra Attack (2 attacks)"],
+        "6":  ["Ability Score Improvement"],
+        "7":  ["Martial Archetype Feature"],
+        "8":  ["Ability Score Improvement"],
+        "9":  ["Indomitable (1 use)"],
+        "10": ["Martial Archetype Feature"],
+        "11": ["Extra Attack (3 attacks)"],
+        "12": ["Ability Score Improvement"],
+        "13": ["Indomitable (2 uses)"],
+        "14": ["Ability Score Improvement"],
+        "15": ["Martial Archetype Feature"],
+        "16": ["Ability Score Improvement"],
+        "17": ["Action Surge (2 uses)","Indomitable (3 uses)"],
+        "18": ["Martial Archetype Feature"],
+        "19": ["Ability Score Improvement"],
+        "20": ["Extra Attack (4 attacks)"]
+      }
+    },
+
+    "monk": {
+      "name": { "en": "Monk", "it": "Monaco", "es": "Monje", "fr": "Moine", "de": "Mönch" },
+      "hit_die": 8,
+      "primary_ability": "Dexterity and Wisdom",
+      "saving_throws": ["Strength", "Dexterity"],
+      "spellcasting": null,
+      "proficiencies": {
+        "armor": [],
+        "weapons": ["Simple weapons","Shortswords"],
+        "tools": ["1 artisan's tool or musical instrument"],
+        "skills_count": 2,
+        "skills_choices": ["Acrobatics","Athletics","History","Insight","Religion","Stealth"]
+      },
+      "resources": {
+        "ki_points":          [0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],
+        "martial_arts_die":   ["1d4","1d4","1d4","1d4","1d6","1d6","1d6","1d6","1d6","1d6","1d8","1d8","1d8","1d8","1d8","1d8","1d10","1d10","1d10","1d10"],
+        "unarmored_movement": [0,10,10,10,10,15,15,15,20,20,20,20,25,25,25,25,25,30,30,30]
+      },
+      "features_by_level": {
+        "1":  ["Unarmored Defense","Martial Arts (1d4)"],
+        "2":  ["Ki (Flurry of Blows, Patient Defense, Step of the Wind)","Unarmored Movement (+10 ft)"],
+        "3":  ["Monastic Tradition","Deflect Missiles"],
+        "4":  ["Ability Score Improvement","Slow Fall"],
+        "5":  ["Extra Attack","Stunning Strike","Martial Arts (1d6)"],
+        "6":  ["Ki-Empowered Strikes","Monastic Tradition Feature","Unarmored Movement (+15 ft)"],
+        "7":  ["Evasion","Stillness of Mind"],
+        "8":  ["Ability Score Improvement"],
+        "9":  ["Unarmored Movement (walls/water)"],
+        "10": ["Purity of Body","Unarmored Movement (+20 ft)"],
+        "11": ["Monastic Tradition Feature","Martial Arts (1d8)"],
+        "12": ["Ability Score Improvement"],
+        "13": ["Tongue of the Sun and Moon"],
+        "14": ["Diamond Soul","Unarmored Movement (+25 ft)"],
+        "15": ["Timeless Body"],
+        "16": ["Ability Score Improvement","Martial Arts (1d8)"],
+        "17": ["Monastic Tradition Feature","Martial Arts (1d10)"],
+        "18": ["Empty Body","Unarmored Movement (+30 ft)"],
+        "19": ["Ability Score Improvement"],
+        "20": ["Perfect Self"]
+      }
+    },
+
+    "paladin": {
+      "name": { "en": "Paladin", "it": "Paladino", "es": "Paladín", "fr": "Paladin", "de": "Paladin" },
+      "hit_die": 10,
+      "primary_ability": "Strength and Charisma",
+      "saving_throws": ["Wisdom", "Charisma"],
+      "spellcasting": {
+        "type": "half",
+        "ability": "Charisma",
+        "slot_table": "half_caster",
+        "cantrips_known": null,
+        "spells_known": null,
+        "prepares": true,
+        "prepare_formula": "Charisma modifier + half paladin level (round down)",
+        "ritual_casting": false,
+        "starts_at_level": 2
+      },
+      "proficiencies": {
+        "armor": ["All armor","Shields"],
+        "weapons": ["Simple weapons","Martial weapons"],
+        "tools": [],
+        "skills_count": 2,
+        "skills_choices": ["Athletics","Insight","Intimidation","Medicine","Persuasion","Religion"]
+      },
+      "features_by_level": {
+        "1":  ["Divine Sense","Lay on Hands"],
+        "2":  ["Fighting Style","Spellcasting","Divine Smite"],
+        "3":  ["Divine Health","Sacred Oath","Channel Divinity (1/rest)"],
+        "4":  ["Ability Score Improvement"],
+        "5":  ["Extra Attack"],
+        "6":  ["Aura of Protection"],
+        "7":  ["Sacred Oath Feature"],
+        "8":  ["Ability Score Improvement"],
+        "9":  [],
+        "10": ["Aura of Courage"],
+        "11": ["Improved Divine Smite"],
+        "12": ["Ability Score Improvement"],
+        "13": [],
+        "14": ["Cleansing Touch"],
+        "15": ["Sacred Oath Feature"],
+        "16": ["Ability Score Improvement"],
+        "17": [],
+        "18": ["Aura Improvements (30 ft radius)"],
+        "19": ["Ability Score Improvement"],
+        "20": ["Sacred Oath Feature"]
+      }
+    },
+
+    "ranger": {
+      "name": { "en": "Ranger", "it": "Ranger", "es": "Explorador", "fr": "Rôdeur", "de": "Waldläufer" },
+      "hit_die": 10,
+      "primary_ability": "Dexterity and Wisdom",
+      "saving_throws": ["Strength", "Dexterity"],
+      "spellcasting": {
+        "type": "half",
+        "ability": "Wisdom",
+        "slot_table": "half_caster",
+        "cantrips_known": null,
+        "spells_known": [0,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11],
+        "prepares": false,
+        "ritual_casting": false,
+        "starts_at_level": 2
+      },
+      "proficiencies": {
+        "armor": ["Light armor","Medium armor","Shields"],
+        "weapons": ["Simple weapons","Martial weapons"],
+        "tools": [],
+        "skills_count": 3,
+        "skills_choices": ["Animal Handling","Athletics","Insight","Investigation","Nature","Perception","Stealth","Survival"]
+      },
+      "features_by_level": {
+        "1":  ["Favored Enemy","Natural Explorer"],
+        "2":  ["Fighting Style","Spellcasting"],
+        "3":  ["Ranger Archetype","Primeval Awareness"],
+        "4":  ["Ability Score Improvement"],
+        "5":  ["Extra Attack"],
+        "6":  ["Favored Enemy Improvement","Natural Explorer Improvement"],
+        "7":  ["Ranger Archetype Feature"],
+        "8":  ["Ability Score Improvement","Land's Stride"],
+        "9":  [],
+        "10": ["Natural Explorer Improvement","Hide in Plain Sight"],
+        "11": ["Ranger Archetype Feature"],
+        "12": ["Ability Score Improvement"],
+        "13": [],
+        "14": ["Favored Enemy Improvement","Vanish"],
+        "15": ["Ranger Archetype Feature"],
+        "16": ["Ability Score Improvement"],
+        "17": [],
+        "18": ["Feral Senses"],
+        "19": ["Ability Score Improvement"],
+        "20": ["Foe Slayer"]
+      }
+    },
+
+    "rogue": {
+      "name": { "en": "Rogue", "it": "Ladro", "es": "Pícaro", "fr": "Roublard", "de": "Schurke" },
+      "hit_die": 8,
+      "primary_ability": "Dexterity",
+      "saving_throws": ["Dexterity", "Intelligence"],
+      "spellcasting": null,
+      "proficiencies": {
+        "armor": ["Light armor"],
+        "weapons": ["Simple weapons","Hand crossbows","Longswords","Rapiers","Shortswords"],
+        "tools": ["Thieves' tools"],
+        "skills_count": 4,
+        "skills_choices": ["Acrobatics","Athletics","Deception","Insight","Intimidation","Investigation","Perception","Performance","Persuasion","Sleight of Hand","Stealth"]
+      },
+      "resources": {
+        "sneak_attack_dice": ["1d6","1d6","2d6","2d6","3d6","3d6","4d6","4d6","5d6","5d6","6d6","6d6","7d6","7d6","8d6","8d6","9d6","9d6","10d6","10d6"]
+      },
+      "features_by_level": {
+        "1":  ["Expertise (x2)","Sneak Attack (1d6)","Thieves' Cant"],
+        "2":  ["Cunning Action"],
+        "3":  ["Roguish Archetype","Sneak Attack (2d6)"],
+        "4":  ["Ability Score Improvement"],
+        "5":  ["Uncanny Dodge","Sneak Attack (3d6)"],
+        "6":  ["Expertise (x2 more)"],
+        "7":  ["Evasion","Sneak Attack (4d6)"],
+        "8":  ["Ability Score Improvement"],
+        "9":  ["Roguish Archetype Feature","Sneak Attack (5d6)"],
+        "10": ["Ability Score Improvement"],
+        "11": ["Reliable Talent","Sneak Attack (6d6)"],
+        "12": ["Ability Score Improvement"],
+        "13": ["Roguish Archetype Feature","Sneak Attack (7d6)"],
+        "14": ["Blindsense"],
+        "15": ["Slippery Mind","Sneak Attack (8d6)"],
+        "16": ["Ability Score Improvement"],
+        "17": ["Roguish Archetype Feature","Sneak Attack (9d6)"],
+        "18": ["Elusive"],
+        "19": ["Ability Score Improvement","Sneak Attack (10d6)"],
+        "20": ["Stroke of Luck"]
+      }
+    },
+
+    "sorcerer": {
+      "name": { "en": "Sorcerer", "it": "Stregone", "es": "Hechicero", "fr": "Ensorceleur", "de": "Zauberer" },
+      "hit_die": 6,
+      "primary_ability": "Charisma",
+      "saving_throws": ["Constitution", "Charisma"],
+      "spellcasting": {
+        "type": "full",
+        "ability": "Charisma",
+        "slot_table": "full_caster",
+        "cantrips_known": [4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6],
+        "spells_known":   [2,3,4,5,6,7,8,9,10,11,12,12,13,13,14,14,15,15,15,15],
+        "prepares": false,
+        "ritual_casting": false
+      },
+      "resources": {
+        "sorcery_points": [0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+      },
+      "proficiencies": {
+        "armor": [],
+        "weapons": ["Daggers","Darts","Slings","Quarterstaffs","Light crossbows"],
+        "tools": [],
+        "skills_count": 2,
+        "skills_choices": ["Arcana","Deception","Insight","Intimidation","Persuasion","Religion"]
+      },
+      "features_by_level": {
+        "1":  ["Spellcasting","Sorcerous Origin"],
+        "2":  ["Font of Magic"],
+        "3":  ["Metamagic (2 options)"],
+        "4":  ["Ability Score Improvement"],
+        "5":  [],
+        "6":  ["Sorcerous Origin Feature"],
+        "7":  [],
+        "8":  ["Ability Score Improvement"],
+        "9":  [],
+        "10": ["Metamagic (1 more)"],
+        "11": [],
+        "12": ["Ability Score Improvement"],
+        "13": [],
+        "14": ["Sorcerous Origin Feature"],
+        "15": [],
+        "16": ["Ability Score Improvement"],
+        "17": ["Metamagic (1 more)"],
+        "18": ["Sorcerous Origin Feature"],
+        "19": ["Ability Score Improvement"],
+        "20": ["Sorcerous Restoration"]
+      }
+    },
+
+    "warlock": {
+      "name": { "en": "Warlock", "it": "Warlock", "es": "Brujo", "fr": "Sorcier", "de": "Hexenmeister" },
+      "hit_die": 8,
+      "primary_ability": "Charisma",
+      "saving_throws": ["Wisdom", "Charisma"],
+      "spellcasting": {
+        "type": "pact",
+        "ability": "Charisma",
+        "slot_table": "warlock_pact",
+        "cantrips_known": [2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4],
+        "spells_known":   [2,3,4,5,6,7,8,9,10,10,11,11,12,12,13,13,14,14,15,15],
+        "prepares": false,
+        "ritual_casting": false,
+        "notes": "Pact Magic: slots recover on short rest. All slots are the same level."
+      },
+      "proficiencies": {
+        "armor": ["Light armor"],
+        "weapons": ["Simple weapons"],
+        "tools": [],
+        "skills_count": 2,
+        "skills_choices": ["Arcana","Deception","History","Intimidation","Investigation","Nature","Religion"]
+      },
+      "features_by_level": {
+        "1":  ["Otherworldly Patron","Pact Magic"],
+        "2":  ["Eldritch Invocations (2 known)"],
+        "3":  ["Pact Boon"],
+        "4":  ["Ability Score Improvement"],
+        "5":  [],
+        "6":  ["Otherworldly Patron Feature"],
+        "7":  [],
+        "8":  ["Ability Score Improvement"],
+        "9":  [],
+        "10": ["Otherworldly Patron Feature"],
+        "11": ["Mystic Arcanum (6th level)"],
+        "12": ["Ability Score Improvement"],
+        "13": ["Mystic Arcanum (7th level)"],
+        "14": ["Otherworldly Patron Feature"],
+        "15": ["Mystic Arcanum (8th level)"],
+        "16": ["Ability Score Improvement"],
+        "17": ["Mystic Arcanum (9th level)"],
+        "18": [],
+        "19": ["Ability Score Improvement"],
+        "20": ["Eldritch Master"]
+      }
+    },
+
+    "wizard": {
+      "name": { "en": "Wizard", "it": "Mago", "es": "Mago", "fr": "Magicien", "de": "Zauberer" },
+      "hit_die": 6,
+      "primary_ability": "Intelligence",
+      "saving_throws": ["Intelligence", "Wisdom"],
+      "spellcasting": {
+        "type": "full",
+        "ability": "Intelligence",
+        "slot_table": "full_caster",
+        "cantrips_known": [3,3,3,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5],
+        "spells_known": null,
+        "prepares": true,
+        "prepare_formula": "Intelligence modifier + wizard level (from spellbook)",
+        "spellbook_start": 6,
+        "spellbook_per_level": 2,
+        "ritual_casting": true
+      },
+      "proficiencies": {
+        "armor": [],
+        "weapons": ["Daggers","Darts","Slings","Quarterstaffs","Light crossbows"],
+        "tools": [],
+        "skills_count": 2,
+        "skills_choices": ["Arcana","History","Insight","Investigation","Medicine","Religion"]
+      },
+      "features_by_level": {
+        "1":  ["Spellcasting","Arcane Recovery"],
+        "2":  ["Arcane Tradition"],
+        "3":  [],
+        "4":  ["Ability Score Improvement"],
+        "5":  [],
+        "6":  ["Arcane Tradition Feature"],
+        "7":  [],
+        "8":  ["Ability Score Improvement"],
+        "9":  [],
+        "10": ["Arcane Tradition Feature"],
+        "11": [],
+        "12": ["Ability Score Improvement"],
+        "13": [],
+        "14": ["Arcane Tradition Feature"],
+        "15": [],
+        "16": ["Ability Score Improvement"],
+        "17": [],
+        "18": ["Spell Mastery"],
+        "19": ["Ability Score Improvement"],
+        "20": ["Signature Spells"]
+      }
+    }
+
+  }
+}

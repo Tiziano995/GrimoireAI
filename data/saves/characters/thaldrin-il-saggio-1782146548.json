@@ -1,0 +1,160 @@
+{
+  "id": "thaldrin-il-saggio-1782146548",
+  "name": "Thaldrin il Saggio",
+  "subtitle": "Dragonborn · Cleric · Lv 5",
+  "saved_at": "2026-06-22 18:42",
+  "data": {
+    "name": "Thaldrin il Saggio",
+    "race": "Dragonborn",
+    "character_class": "Cleric",
+    "subclass": "Life Domain",
+    "level": 5,
+    "alignment": "Legale Buono",
+    "background": "Sage",
+    "abilities": {
+      "strength": 12,
+      "dexterity": 14,
+      "constitution": 16,
+      "intelligence": 10,
+      "wisdom": 18,
+      "charisma": 14
+    },
+    "class_features": [
+      {
+        "name": "Spellcasting",
+        "source": "classe",
+        "description": "Thaldrin può preparare e lanciare incantesimi di varie scuole magiche. Può usare il suo potere divino per curare ferite o creare un ambiente favorevole al bene."
+      },
+      {
+        "name": "Divine Domain",
+        "source": "classe",
+        "description": "Thaldrin è protetto dalla morte e può fare riaffiorare i morti, ma soprattutto ha la potente capacità di usare la vita per curare ferite o creare un ambiente favorevole al bene."
+      },
+      {
+        "name": "Channel Divinity",
+        "source": "classe",
+        "description": "Thaldrin può invocare il suo potere divino una volta al giorno per curare ferite, generare un'aura di guarigione o risuscitare un cadavero."
+      },
+      {
+        "name": "Life Domain Feature",
+        "source": "sottoclasse",
+        "description": "Thaldrin ha accesso a un incantesimo di vita una volta al giorno e può usare la sua forza divina per rianimare i morti, guarire ferite o creare un ambiente favorevole alla vita."
+      },
+      {
+        "name": "Ability Score Improvement",
+        "source": "classe",
+        "description": "Thaldrin ha migliorato una delle sue caratteristiche principali. Questo gli ha permesso di diventare più forte e resistente, ma anche più saggio e sagace."
+      },
+      {
+        "name": "Destroy Undead (CR 1/2)",
+        "source": "classe",
+        "description": "Thaldrin può distruggere creature indifensive di categoria nemica CR 1/2 o inferiore. Può farlo una volta al giorno, ma non può eseguire questa azione su un essere vivente."
+      }
+    ],
+    "racial_traits": [
+      {
+        "name": "Breath Weapon",
+        "source": "razza",
+        "description": "Thaldrin può emanare una nuvola di gas letale che uccide i nemici all'interno. La sua forza e il suo potere divino lo rendono un'arma letale contro le creature malvigne."
+      },
+      {
+        "name": "Darkvision",
+        "source": "razza",
+        "description": "Thaldrin può vedere nell'oscurità profonda fino a 120 metri. La sua vista è potenziata da una forza divina che gli consente di non temere le tenebre."
+      },
+      {
+        "name": "Draconic Ancestry",
+        "source": "razza",
+        "description": "Thaldrin ha accesso a incantesimi e poteri ereditati direttamente dai draghi. Questi poteri lo rendono un guerriero indistruttibile e una guida per i suoi simili."
+      },
+      {
+        "name": "Draconic Heritage",
+        "source": "razza",
+        "description": "Thaldrin può scegliere tra due forme dragoniche che gli permettono di sfoggiare la potenza dei draghi. Questi poteri sono una manifestazione del suo legame con il mondo magico."
+      },
+      {
+        "name": "Innate Spellcasting",
+        "source": "razza",
+        "description": "Thaldrin può lanciare incantesimi dragonici di base senza bisogno di materiali. Questa abilità gli permette di difendere se stesso e i suoi simili con magie innate."
+      },
+      {
+        "name": "Lunghezza della Lingua",
+        "source": "razza",
+        "description": "Thaldrin ha una lingua più lunga che gli consente di parlare rapidamente o addirittura lanciare incantesimi in modo veloce e preciso."
+      }
+    ],
+    "proficiencies": [
+      "Armi leggere, armi pesanti, scudo",
+      "Elmetti, armatura magica",
+      "Tiri a segno con la mazza, lancia"
+    ],
+    "skills": [
+      "Intimidation",
+      "Medicina",
+      "Persuasione",
+      "Religione",
+      "Sopravvivenza",
+      "Diplomazia"
+    ],
+    "spells": [
+      {
+        "name": "Fireball",
+        "level": 3,
+        "school": "Evocation",
+        "casting_time": "1 action",
+        "spell_range": "120 metri",
+        "duration": "Instantaneous",
+        "components": "V, S",
+        "description": "Thaldrin può lanciare una palla di fuoco che esplode su un punto entro la gittata. Tutti i nemici all'interno subiscono 8d6 danni da fuoco."
+      },
+      {
+        "name": "Cure Wounds",
+        "level": 0,
+        "school": "Abjuration",
+        "casting_time": "1 action",
+        "spell_range": "Touch",
+        "duration": "Instantaneous",
+        "components": "V, S",
+        "description": "Thaldrin può guarire una creatura toccata. La creatura guarisce da 2d8 punti di danno."
+      },
+      {
+        "name": "Healing Word",
+        "level": 1,
+        "school": "Abjuration",
+        "casting_time": "1 action",
+        "spell_range": "6 metri",
+        "duration": "Instantaneous",
+        "components": "V, S",
+        "description": "Thaldrin può guarire una creatura entro la gittata. La creatura guarisce da 2d8 punti di danno."
+      },
+      {
+        "name": "Greater Healing",
+        "level": 3,
+        "school": "Abjuration",
+        "casting_time": "1 action",
+        "spell_range": "6 metri",
+        "duration": "Instantaneous",
+        "components": "V, S",
+        "description": "Thaldrin può guarire una creatura entro la gittata. La creatura guarisce da 3d8 punti di danno."
+      },
+      {
+        "name": "Shield of Faith",
+        "level": 2,
+        "school": "Abjuration",
+        "casting_time": "1 action",
+        "spell_range": "Touch",
+        "duration": "Concentration, up to 10 minuti",
+        "components": "V, S",
+        "description": "Thaldrin può proteggere un alleato entro la gittata. L'alleato guadagna una maglia di armatura temporanea che dura fino al termine della concentrazione."
+      }
+    ],
+    "equipment": [
+      "Robe sacre di drago (valore: 200 gp)",
+      "Cinturone di guarigione (valore: 100 gp)",
+      "Spada corta (valore: 25 gp)",
+      "Due dardi",
+      "1d4+2 bottiglie di pozioni sanative"
+    ],
+    "backstory": "Thaldrin è un drago nato, figlio di un re di una vecchia dinastia. Dopo la morte del padre, si è dedicato a guarire i feriti e a difendere chi è oppresso. Sembra che il suo compito sia ancora solo iniziare."
+  }
+}

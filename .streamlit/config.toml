@@ -1,0 +1,13 @@
+# =============================================================================
+# Configurazione del server Streamlit
+# =============================================================================
+[server]
+# Limite di dimensione per i PDF caricati (in MB)
+maxUploadSize = 200
+
+[theme]
+base = "light"
+primaryColor = "#8c5a28"
+backgroundColor = "#f5efe0"
+secondaryBackgroundColor = "#ece0c8"
+textColor = "#3a2a1a"

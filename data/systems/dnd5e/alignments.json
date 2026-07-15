@@ -1,0 +1,184 @@
+{
+  "alignments": [
+    {
+      "id": "lawful_good",
+      "code": "LG",
+      "name": {
+        "en": "Lawful Good",
+        "it": "Legale Buono",
+        "es": "Legal Bueno",
+        "fr": "Loyal Bon",
+        "de": "Rechtschaffen Gut"
+      },
+      "description": {
+        "en": "Creatures you can count on to do the right thing as expected by society. Gold dragons, paladins, and most dwarves are lawful good.",
+        "it": "Creature su cui si può contare facciano la cosa corretta da fare secondo la società civile. Draghi d'oro, paladini e la maggior parte dei nani sono legali buoni.",
+        "es": "Criaturas en las que puedes confiar para hacer lo correcto según la sociedad. Dragones dorados, paladines y la mayoría de los enanos son legal buenos.",
+        "fr": "Des créatures sur lesquelles on peut compter pour faire la chose juste selon la société. Les dragons d'or, les paladins et la plupart des nains sont loyaux bons.",
+        "de": "Wesen, auf die man zählen kann, das Richtige zu tun. Golddrachons, Paladine und die meisten Zwerge sind rechtschaffen gut."
+      },
+      "axis_moral": "good",
+      "axis_order": "lawful"
+    },
+    {
+      "id": "neutral_good",
+      "code": "NG",
+      "name": {
+        "en": "Neutral Good",
+        "it": "Neutrale Buono",
+        "es": "Neutral Bueno",
+        "fr": "Neutre Bon",
+        "de": "Neutral Gut"
+      },
+      "description": {
+        "en": "Creatures that do the best they can to help others according to their needs. Many celestials, some cloud giants, and most gnomes are neutral good.",
+        "it": "Creature che cercano di fare del loro meglio per aiutare il prossimo nelle sue necessità. Molti celestiali, alcuni giganti delle nuvole e la maggior parte degli gnomi sono neutrali buoni.",
+        "es": "Criaturas que hacen lo mejor que pueden para ayudar a los demás. Muchos celestiales, algunos gigantes de las nubes y la mayoría de los gnomos son neutral buenos.",
+        "fr": "Des créatures qui font de leur mieux pour aider les autres. Beaucoup de célestes, certains géants des nuages et la plupart des gnomes sont neutres bons.",
+        "de": "Wesen, die ihr Bestes tun, um anderen zu helfen. Viele Himmelswesen, einige Wolkenriesen und die meisten Gnome sind neutral gut."
+      },
+      "axis_moral": "good",
+      "axis_order": "neutral"
+    },
+    {
+      "id": "chaotic_good",
+      "code": "CG",
+      "name": {
+        "en": "Chaotic Good",
+        "it": "Caotico Buono",
+        "es": "Caótico Bueno",
+        "fr": "Chaotique Bon",
+        "de": "Chaotisch Gut"
+      },
+      "description": {
+        "en": "Creatures that act as their conscience directs, with little regard for what others expect. Copper dragons, many elves, and unicorns are chaotic good.",
+        "it": "Creature che agiscono secondo la propria coscienza, con poca considerazione delle aspettative altrui. Draghi di rame, molti elfi e gli unicorni sono caotici buoni.",
+        "es": "Criaturas que actúan según su conciencia, con poca consideración por las expectativas ajenas. Dragones de cobre, muchos elfos y unicornios son caótico buenos.",
+        "fr": "Des créatures qui agissent selon leur conscience, sans se soucier des attentes des autres. Les dragons de cuivre, beaucoup d'elfes et les licornes sont chaotiques bons.",
+        "de": "Wesen, die ihrem Gewissen folgen, ohne Rücksicht auf die Erwartungen anderer. Kupferdrachons, viele Elfen und Einhörner sind chaotisch gut."
+      },
+      "axis_moral": "good",
+      "axis_order": "chaotic"
+    },
+    {
+      "id": "lawful_neutral",
+      "code": "LN",
+      "name": {
+        "en": "Lawful Neutral",
+        "it": "Legale Neutrale",
+        "es": "Legal Neutral",
+        "fr": "Loyal Neutre",
+        "de": "Rechtschaffen Neutral"
+      },
+      "description": {
+        "en": "Individuals who act in accordance with law, tradition, or personal codes. Many monks and some wizards are lawful neutral.",
+        "it": "Individui che agiscono secondo leggi, tradizioni o codici personali. Molti monaci e alcuni maghi sono legali neutrali.",
+        "es": "Individuos que actúan de acuerdo con leyes, tradiciones o códigos personales. Muchos monjes y algunos magos son legal neutral.",
+        "fr": "Des individus qui agissent selon des lois, des traditions ou des codes personnels. Beaucoup de moines et certains magiciens sont loyaux neutres.",
+        "de": "Individuen, die nach Gesetzen, Traditionen oder persönlichen Kodizes handeln. Viele Mönche und einige Zauberer sind rechtschaffen neutral."
+      },
+      "axis_moral": "neutral",
+      "axis_order": "lawful"
+    },
+    {
+      "id": "true_neutral",
+      "code": "N",
+      "name": {
+        "en": "Neutral",
+        "it": "Neutrale",
+        "es": "Neutral",
+        "fr": "Neutre",
+        "de": "Neutral"
+      },
+      "description": {
+        "en": "The alignment of those who prefer to avoid moral questions and take no sides, doing what seems best at the time. Lizardfolk, most druids, and many humans are neutral.",
+        "it": "L'allineamento di coloro che preferiscono evitare le questioni morali e non schierarsi, facendo quella che sembra la cosa migliore in quel momento. I lucertoloidi, la maggior parte dei druidi e molti umani sono neutrali.",
+        "es": "El alineamiento de quienes prefieren evitar las cuestiones morales. Los hombres lagarto, la mayoría de los druidas y muchos humanos son neutral.",
+        "fr": "L'alignement de ceux qui préfèrent éviter les questions morales. Les hommes-lézards, la plupart des druides et beaucoup d'humains sont neutres.",
+        "de": "Die Gesinnung derer, die moralische Fragen vermeiden und keine Seite wählen. Echsenmenschen, die meisten Druiden und viele Menschen sind neutral."
+      },
+      "axis_moral": "neutral",
+      "axis_order": "neutral"
+    },
+    {
+      "id": "chaotic_neutral",
+      "code": "CN",
+      "name": {
+        "en": "Chaotic Neutral",
+        "it": "Caotico Neutrale",
+        "es": "Caótico Neutral",
+        "fr": "Chaotique Neutre",
+        "de": "Chaotisch Neutral"
+      },
+      "description": {
+        "en": "Creatures who follow their whims and hold personal freedom above all else. Many barbarians and rogues, and some bards, are chaotic neutral.",
+        "it": "Creature che seguono il proprio istinto e considerano la libertà personale al di sopra di tutto. Molti barbari e ladri, e alcuni bardi, sono caotici neutrali.",
+        "es": "Criaturas que siguen sus caprichos y valoran la libertad personal sobre todo. Muchos bárbaros y ladrones son caótico neutral.",
+        "fr": "Des créatures qui suivent leurs envies et placent la liberté personnelle au-dessus de tout. Beaucoup de barbares et de voleurs sont chaotiques neutres.",
+        "de": "Wesen, die ihren Launen folgen und persönliche Freiheit über alles stellen. Viele Barbaren und Schurken sind chaotisch neutral."
+      },
+      "axis_moral": "neutral",
+      "axis_order": "chaotic"
+    },
+    {
+      "id": "lawful_evil",
+      "code": "LE",
+      "name": {
+        "en": "Lawful Evil",
+        "it": "Legale Malvagio",
+        "es": "Legal Malvado",
+        "fr": "Loyal Mauvais",
+        "de": "Rechtschaffen Böse"
+      },
+      "description": {
+        "en": "Creatures that methodically take what they want within the limits of a code of tradition, loyalty, or order. Devils, blue dragons, and hobgoblins are lawful evil.",
+        "it": "Creature che metodicamente prendono ciò che vogliono entro i limiti di un codice di tradizioni, della lealtà o dell'ordine. Diavoli, draghi blu e hobgoblin sono legali malvagi.",
+        "es": "Criaturas que toman metódicamente lo que quieren dentro de los límites de un código. Diablos, dragones azules y hobgoblins son legal malvado.",
+        "fr": "Des créatures qui prennent méthodiquement ce qu'elles veulent dans les limites d'un code. Les diables, les dragons bleus et les hobgobelins sont loyaux mauvais.",
+        "de": "Wesen, die methodisch nehmen, was sie wollen, innerhalb der Grenzen eines Kodex. Teufel, Blaue Drachen und Hobgoblins sind rechtschaffen böse."
+      },
+      "axis_moral": "evil",
+      "axis_order": "lawful"
+    },
+    {
+      "id": "neutral_evil",
+      "code": "NE",
+      "name": {
+        "en": "Neutral Evil",
+        "it": "Neutrale Malvagio",
+        "es": "Neutral Malvado",
+        "fr": "Neutre Mauvais",
+        "de": "Neutral Böse"
+      },
+      "description": {
+        "en": "The alignment of those who do whatever they can get away with, without compassion or qualms. Many drow, some cloud giants, and goblins are neutral evil.",
+        "it": "L'allineamento di coloro che agiscono in qualsiasi modo ritengano più opportuno, senza compassione o scrupoli. Molti elfi oscuri, alcuni giganti delle nuvole e i goblin sono neutrali malvagi.",
+        "es": "El alineamiento de quienes hacen lo que pueden salirse con la suya, sin compasión. Muchos drow, algunos gigantes de las nubes y los goblins son neutral malvado.",
+        "fr": "L'alignement de ceux qui font tout ce dont ils peuvent s'en tirer, sans compassion. Beaucoup de drows et de gobelins sont neutres mauvais.",
+        "de": "Die Gesinnung derer, die alles tun, womit sie davonkommen können, ohne Mitgefühl. Viele Drow und Goblins sind neutral böse."
+      },
+      "axis_moral": "evil",
+      "axis_order": "neutral"
+    },
+    {
+      "id": "chaotic_evil",
+      "code": "CE",
+      "name": {
+        "en": "Chaotic Evil",
+        "it": "Caotico Malvagio",
+        "es": "Caótico Malvado",
+        "fr": "Chaotique Mauvais",
+        "de": "Chaotisch Böse"
+      },
+      "description": {
+        "en": "Creatures that act with arbitrary violence, spurred by greed, hatred, or bloodlust. Demons, red dragons, and orcs are chaotic evil.",
+        "it": "Creature che agiscono in base a un'arbitraria violenza, alimentata da avidità, odio o sete di sangue. Demoni, draghi rossi e orchi sono caotici malvagi.",
+        "es": "Criaturas que actúan con violencia arbitraria, impulsadas por la codicia, el odio o la sed de sangre. Demonios, dragones rojos y orcos son caótico malvado.",
+        "fr": "Des créatures qui agissent avec violence arbitraire, poussées par la cupidité, la haine ou la soif de sang. Les démons, les dragons rouges et les orques sont chaotiques mauvais.",
+        "de": "Wesen, die mit willkürlicher Gewalt handeln, angetrieben von Gier, Hass oder Blutdurst. Dämonen, Rote Drachen und Orks sind chaotisch böse."
+      },
+      "axis_moral": "evil",
+      "axis_order": "chaotic"
+    }
+  ]
+}

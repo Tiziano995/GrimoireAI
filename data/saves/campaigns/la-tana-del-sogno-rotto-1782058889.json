@@ -1,0 +1,483 @@
+{
+  "id": "la-tana-del-sogno-rotto-1782058889",
+  "name": "La Tana del Sogno Rotto",
+  "subtitle": "3 sessioni · 9 mostri",
+  "saved_at": "2026-06-21 18:21",
+  "data": {
+    "title": "La Tana del Sogno Rotto",
+    "setting": "Nella lontana regione di Eldoria, in un'antica città sotterranea abbandonata chiamata Thaldrim. La taverna 'The Leaping Spirit', nota per la sua atmosfera misteriosa e il suo passato segreto, si trova al centro di una terra desolata infestata da forze oscure.",
+    "plot_hook": "I giocatori ricevono un messaggio anonimo che li invita a visitare The Leaping Spirit. Il messaggio promette risposte alle loro domande più segrete e ai loro sogni più oscuri, ma accettano solo i coraggiosi abbastanza forti da affrontare le tenebre del passato della taverna.",
+    "factions": [
+      "Ordini di Thaldrim: un'antica setta segreta che controlla la città sotterranea.",
+      "Sacerdoti della Dea Maligna: una congregazione segreta dedicata a un dio oscuro e malevolo.",
+      "Mercenari di Thaldrim: soldati disperati pronti ad accettare qualsiasi incarico."
+    ],
+    "villain": "Il Sacerdote Oscuro, Krynnor, è un ex sacerdote della Dea Maligna che ha perso la sua devozione e si è ribellato contro il suo dio. Adesso cerca di distruggere Thaldrim per vendicare l'onta subita e liberare le anime dei corpi immortali legate al tempio.",
+    "twists": [
+      "L'iniziale aggancio narrativo è solo la parte superficiale del problema: in realtà, The Leaping Spirit nasconde una verità molto più grande e pericolosa.",
+      "I giocatori scoprono che Krynnor ha infiltrato Thaldrim sotto falso nome per ottenere i segreti della Dea Maligna.",
+      "Il tempio della Dea Maligna è stato ricostruito da una forza più antica e oscura."
+    ],
+    "sessions": [
+      {
+        "title": "La Notte dei Sogni",
+        "summary": "I giocatori si imbattono nella prima sfida a The Leaping Spirit, dove i loro sogni e paure si concretizzano in mostri minacciosi.",
+        "scenes": [
+          "L'ambiente della taverna è carico di un'atmosfera sinistra. Gli ospiti sono strani e parlano tra loro in modo confidenziale, nascondendo segreti che potrebbero essere mortali.",
+          "I giocatori devono affrontare una sala da biliardo infestata dai sogni di un ex lottatore che li assaliranno con furia."
+        ],
+        "encounters": [
+          "Encounter: Dream Warden - CR 2, Umanoide, Media, Caotico Bene, HP 48, AC 16, Speed 9 m. Description: Un guardiano che protegge i sogni degli innocui, ma è diventato pazzo e minaccia chiunque entri nella sala.",
+          "Encounter: Phantasmal Specter - CR 3, Non-morto, Media, Caotico Male, HP 56, AC 14, Speed 9 m. Description: Un fantasma che ha visto la propria morte in modo orribile e ora cerca di rapire i giocatori per compiere il suo destino."
+        ]
+      },
+      {
+        "title": "La Notte della Verità",
+        "summary": "I giocatori scoprono che la taverna nasconde un segreto oscuro. Il loro sforzo per impedire una massiccia esplosione di forze oscure li porta a incontrare i sacerdoti della Dea Maligna.",
+        "scenes": [
+          "La taverna è invasa da una strana energia che sembra emanare dal tempio antico sotto la superficie. I giocatori scoprono che il pavimento si apre, rivelando una caverna oscura e minacciosa.",
+          "I giocatori devono affrontare i sacerdoti della Dea Maligna in un duello finale per impadronirsi di un artefatto potente."
+        ],
+        "encounters": [
+          "Encounter: Sacerdote della Dea Maligna - CR 6, Umanoide, Media, Caotico Male, HP 104, AC 15, Speed 9 m. Description: Un sacerdote che si batte con una lama di fuoco e un mantello infuocato.",
+          "Encounter: Infernal Servant - CR 6, Non-morto, Grande, Caotico Male, HP 80, AC 17, Speed 9 m. Description: Un servo infernale che si muove rapidamente e lancia frecce di fuoco."
+        ]
+      },
+      {
+        "title": "La Notte della Risoluzione",
+        "summary": "I giocatori affrontano Krynnor in un duello finale per liberare Thaldrim dalla Dea Maligna. La loro vittoria mette fine alle tenebre che hanno invaso la città sotterranea.",
+        "scenes": [
+          "Krynnor si nasconde nel tempio sotterraneo, ma i giocatori devono affrontare le sue forze oscure per giungere fino a lui.",
+          "I giocatori devono combattere Krynnor in un duello finale. Se vince, Thaldrim rischia di essere distrutta e il segreto della Dea Maligna sarà rivelato al mondo intero."
+        ],
+        "encounters": [
+          "Encounter: Krynnor - CR 10, Umanoide, Media, Caotico Male, HP 256, AC 18, Speed 9 m. Description: Un ex sacerdote della Dea Maligna che ha perso la sua devozione e ora cerca di distruggere Thaldrim per vendicare l'onta subita.",
+          "Encounter: Infernal Host - CR 7, Non-morto, Grande, Caotico Male, HP 108, AC 16, Speed 9 m. Description: Un esercito di servi infernali che si lanciano contro i giocatori."
+        ]
+      }
+    ],
+    "monsters": [
+      {
+        "name": "Dream Warden",
+        "type": "Umanoide",
+        "size": "Media",
+        "challenge_rating": "2",
+        "alignment": "Caotico Bene",
+        "description": "Un guardiano che protegge i sogni degli innocui, ma è diventato pazzo e minaccia chiunque entri nella sala.",
+        "tactics": "Defend and attack with a dream blade. Use the environment to its advantage.",
+        "stat_block": {
+          "hit_points": 48,
+          "armor_class": 16,
+          "speed": "9 m",
+          "strength": 12,
+          "dexterity": 14,
+          "constitution": 14,
+          "intelligence": 16,
+          "wisdom": 18,
+          "charisma": 12,
+          "saving_throws": [
+            "Int",
+            "Wis"
+          ],
+          "skills": [
+            "Insight +5",
+            "Perception +7"
+          ],
+          "senses": [
+            "Darkvision 60 ft.",
+            "Truesight within 30 ft."
+          ],
+          "languages": "Common, Sylvan",
+          "damage_resistances": "Psychic",
+          "actions": [
+            {
+              "name": "Dream Blade",
+              "bonus": "+5",
+              "dmg": "2d6+11 slashing"
+            },
+            {
+              "name": "Concealment",
+              "description": "The warden can hide itself in the dreams of others. This ability functions as a 7th-level spell."
+            }
+          ]
+        }
+      },
+      {
+        "name": "Phantasmal Specter",
+        "type": "Non-morto",
+        "size": "Media",
+        "challenge_rating": "3",
+        "alignment": "Caotico Male",
+        "description": "Un fantasma che ha visto la propria morte in modo orribile e ora cerca di rapire i giocatori per compiere il suo destino.",
+        "tactics": "Loot and flee. Focus on the most threatening targets first.",
+        "stat_block": {
+          "hit_points": 56,
+          "armor_class": 14,
+          "speed": "9 m",
+          "strength": 8,
+          "dexterity": 16,
+          "constitution": 12,
+          "intelligence": 10,
+          "wisdom": 14,
+          "charisma": 14,
+          "saving_throws": [
+            "Wis",
+            "Cha"
+          ],
+          "skills": [
+            "Acrobatics +5",
+            "Stealth +7"
+          ],
+          "senses": [
+            "Darkvision 60 ft."
+          ],
+          "languages": "Common",
+          "damage_resistances": "Psychic, Poison",
+          "actions": [
+            {
+              "name": "Phantom Touch",
+              "bonus": "+4",
+              "dmg": "1d8+2 psychic"
+            },
+            {
+              "name": "Shadow Step",
+              "description": "The specter can teleport up to 10 feet."
+            }
+          ]
+        }
+      },
+      {
+        "name": "Sacerdote della Dea Maligna",
+        "type": "Umanoide",
+        "size": "Media",
+        "challenge_rating": "6",
+        "alignment": "Caotico Male",
+        "description": "Un sacerdote che si batte con una lama di fuoco e un mantello infuocato.",
+        "tactics": "Lead with a fiery weapon. Focus on the most threatening targets first.",
+        "stat_block": {
+          "hit_points": 104,
+          "armor_class": 15,
+          "speed": "9 m",
+          "strength": 16,
+          "dexterity": 12,
+          "constitution": 14,
+          "intelligence": 10,
+          "wisdom": 18,
+          "charisma": 14,
+          "saving_throws": [
+            "Wis",
+            "Cha"
+          ],
+          "skills": [
+            "Arcana +5",
+            "Insight +6"
+          ],
+          "senses": [
+            "Darkvision 60 ft."
+          ],
+          "languages": "Common, Infernal",
+          "damage_resistances": "Fire",
+          "actions": [
+            {
+              "name": "Fiery Blade",
+              "bonus": "+6",
+              "dmg": "2d6+3 fire"
+            },
+            {
+              "name": "Burning Hands",
+              "description": "The sacerdote deals 4d6 fire damage to all creatures within a 15-foot cone.",
+              "cd": "action",
+              "range": "Self (15 ft.)"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Infernale Servant",
+        "type": "Non-morto",
+        "size": "Grande",
+        "challenge_rating": "6",
+        "alignment": "Caotico Male",
+        "description": "Un servo infernale che si muove rapidamente e lancia frecce di fuoco.",
+        "tactics": "Attack and retreat. Focus on the most threatening targets first.",
+        "stat_block": {
+          "hit_points": 80,
+          "armor_class": 17,
+          "speed": "9 m",
+          "strength": 16,
+          "dexterity": 14,
+          "constitution": 14,
+          "intelligence": 12,
+          "wisdom": 10,
+          "charisma": 12,
+          "saving_throws": [
+            "Con",
+            "Wis"
+          ],
+          "skills": [
+            "Dexterity +5",
+            "Stealth +6"
+          ],
+          "senses": [
+            "Darkvision 60 ft."
+          ],
+          "languages": "Infernal",
+          "damage_resistances": "Fire",
+          "actions": [
+            {
+              "name": "Multiattack",
+              "description": "The servant makes two attacks: one with its scythe and one with a fire bolt."
+            },
+            {
+              "name": "Scythe",
+              "bonus": "+5",
+              "dmg": "1d8+3 slashing"
+            },
+            {
+              "name": "Fire Bolt",
+              "description": "The servant fires a bolt of fire at a target within 60 feet.",
+              "cd": "action",
+              "range": "60 ft."
+            }
+          ]
+        }
+      },
+      {
+        "name": "Krynnor",
+        "type": "Umanoide",
+        "size": "Media",
+        "challenge_rating": "10",
+        "alignment": "Caotico Male",
+        "description": "Un ex sacerdote della Dea Maligna che ha perso la sua devozione e ora cerca di distruggere Thaldrim per vendicare l'onta subita.",
+        "tactics": "Use the environment to its advantage. Focus on the most threatening targets first.",
+        "stat_block": {
+          "hit_points": 256,
+          "armor_class": 18,
+          "speed": "9 m",
+          "strength": 18,
+          "dexterity": 14,
+          "constitution": 18,
+          "intelligence": 10,
+          "wisdom": 14,
+          "charisma": 16,
+          "saving_throws": [
+            "Con",
+            "Wis"
+          ],
+          "skills": [
+            "Arcana +7",
+            "Insight +5"
+          ],
+          "senses": [
+            "Darkvision 60 ft."
+          ],
+          "languages": "Common, Infernal",
+          "damage_resistances": "Fire",
+          "actions": [
+            {
+              "name": "Fiery Blade",
+              "bonus": "+8",
+              "dmg": "2d8+4 fire"
+            },
+            {
+              "name": "Burning Hands",
+              "description": "The sacerdote deals 6d6 fire damage to all creatures within a 15-foot cone.",
+              "cd": "action",
+              "range": "Self (15 ft.)"
+            },
+            {
+              "name": "Infernal Host",
+              "description": "The sacerdote summons an army of infernal servants. The summoned creatures are immune to psychic and poison damage.",
+              "cd": "1 minute"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Dream Warden Elite",
+        "type": "Umanoide",
+        "size": "Media",
+        "challenge_rating": "4",
+        "alignment": "Caotico Bene",
+        "description": "Un guardiano più potente che protegge i sogni degli innocui, ma è diventato pazzo e minaccia chiunque entri nella sala.",
+        "tactics": "Defend and attack with a dream blade. Use the environment to its advantage.",
+        "stat_block": {
+          "hit_points": 72,
+          "armor_class": 16,
+          "speed": "9 m",
+          "strength": 14,
+          "dexterity": 14,
+          "constitution": 14,
+          "intelligence": 16,
+          "wisdom": 18,
+          "charisma": 12,
+          "saving_throws": [
+            "Int",
+            "Wis"
+          ],
+          "skills": [
+            "Insight +5",
+            "Perception +7"
+          ],
+          "senses": [
+            "Darkvision 60 ft.",
+            "Truesight within 30 ft."
+          ],
+          "languages": "Common, Sylvan",
+          "damage_resistances": "Psychic",
+          "actions": [
+            {
+              "name": "Dream Blade",
+              "bonus": "+5",
+              "dmg": "2d6+11 slashing"
+            },
+            {
+              "name": "Concealment",
+              "description": "The warden can hide itself in the dreams of others. This ability functions as a 7th-level spell."
+            }
+          ]
+        }
+      },
+      {
+        "name": "Phantasmal Specter Elite",
+        "type": "Non-morto",
+        "size": "Media",
+        "challenge_rating": "4",
+        "alignment": "Caotico Male",
+        "description": "Un fantasma più potente che ha visto la propria morte in modo orribile e ora cerca di rapire i giocatori per compiere il suo destino.",
+        "tactics": "Loot and flee. Focus on the most threatening targets first.",
+        "stat_block": {
+          "hit_points": 64,
+          "armor_class": 14,
+          "speed": "9 m",
+          "strength": 8,
+          "dexterity": 16,
+          "constitution": 12,
+          "intelligence": 10,
+          "wisdom": 14,
+          "charisma": 14,
+          "saving_throws": [
+            "Wis",
+            "Cha"
+          ],
+          "skills": [
+            "Acrobatics +5",
+            "Stealth +7"
+          ],
+          "senses": [
+            "Darkvision 60 ft."
+          ],
+          "languages": "Common",
+          "damage_resistances": "Psychic, Poison",
+          "actions": [
+            {
+              "name": "Phantom Touch",
+              "bonus": "+4",
+              "dmg": "1d8+2 psychic"
+            },
+            {
+              "name": "Shadow Step",
+              "description": "The specter can teleport up to 10 feet."
+            }
+          ]
+        }
+      },
+      {
+        "name": "Sacerdote della Dea Maligna Boss",
+        "type": "Umanoide",
+        "size": "Media",
+        "challenge_rating": "8",
+        "alignment": "Caotico Male",
+        "description": "Un sacerdote che si batte con una lama di fuoco e un mantello infuocato.",
+        "tactics": "Lead with a fiery weapon. Focus on the most threatening targets first.",
+        "stat_block": {
+          "hit_points": 128,
+          "armor_class": 15,
+          "speed": "9 m",
+          "strength": 16,
+          "dexterity": 12,
+          "constitution": 14,
+          "intelligence": 10,
+          "wisdom": 18,
+          "charisma": 14,
+          "saving_throws": [
+            "Wis",
+            "Cha"
+          ],
+          "skills": [
+            "Arcana +5",
+            "Insight +6"
+          ],
+          "senses": [
+            "Darkvision 60 ft."
+          ],
+          "languages": "Common, Infernal",
+          "damage_resistances": "Fire",
+          "actions": [
+            {
+              "name": "Fiery Blade",
+              "bonus": "+6",
+              "dmg": "2d6+3 fire"
+            },
+            {
+              "name": "Burning Hands",
+              "description": "The sacerdote deals 4d6 fire damage to all creatures within a 15-foot cone.",
+              "cd": "action",
+              "range": "Self (15 ft.)"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Infernale Servant Elite",
+        "type": "Non-morto",
+        "size": "Grande",
+        "challenge_rating": "8",
+        "alignment": "Caotico Male",
+        "description": "Un servo infernale più potente che si muove rapidamente e lancia frecce di fuoco.",
+        "tactics": "Attack and retreat. Focus on the most threatening targets first.",
+        "stat_block": {
+          "hit_points": 104,
+          "armor_class": 17,
+          "speed": "9 m",
+          "strength": 16,
+          "dexterity": 14,
+          "constitution": 14,
+          "intelligence": 12,
+          "wisdom": 10,
+          "charisma": 12,
+          "saving_throws": [
+            "Con",
+            "Wis"
+          ],
+          "skills": [
+            "Dexterity +5",
+            "Stealth +6"
+          ],
+          "senses": [
+            "Darkvision 60 ft."
+          ],
+          "languages": "Infernal",
+          "damage_resistances": "Fire",
+          "actions": [
+            {
+              "name": "Multiattack",
+              "description": "The servant makes two attacks: one with its scythe and one with a fire bolt."
+            },
+            {
+              "name": "Scythe",
+              "bonus": "+5",
+              "dmg": "1d8+3 slashing"
+            },
+            {
+              "name": "Fire Bolt",
+              "description": "The servant fires a bolt of fire at a target within 60 feet.",
+              "cd": "action",
+              "range": "60 ft."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

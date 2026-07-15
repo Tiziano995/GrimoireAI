@@ -1,0 +1,21 @@
+# --- Segreti ---
+.env
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- Dati generati a runtime ---
+data/vectorstores/
+
+# --- Manuali PDF (copyright) ---
+# Il SRD open-source può restare; i manuali personali no.
+data/manuals/**/*.pdf
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,151 @@
+{
+  "subclasses": {
+    "barbarian": [
+      "Path of the Berserker",
+      "Path of the Totem Warrior",
+      "Path of the Ancestral Guardian",
+      "Path of the Storm Herald",
+      "Path of the Zealot",
+      "Path of the Beast",
+      "Path of Wild Magic"
+    ],
+    "bard": [
+      "College of Lore",
+      "College of Valor",
+      "College of Glamour",
+      "College of Swords",
+      "College of Whispers",
+      "College of Creation",
+      "College of Eloquence"
+    ],
+    "cleric": [
+      "Arcana Domain",
+      "Death Domain",
+      "Forge Domain",
+      "Grave Domain",
+      "Knowledge Domain",
+      "Life Domain",
+      "Light Domain",
+      "Nature Domain",
+      "Order Domain",
+      "Peace Domain",
+      "Tempest Domain",
+      "Trickery Domain",
+      "Twilight Domain",
+      "War Domain"
+    ],
+    "druid": [
+      "Circle of the Land",
+      "Circle of the Moon",
+      "Circle of Dreams",
+      "Circle of the Shepherd",
+      "Circle of Spores",
+      "Circle of Stars",
+      "Circle of Wildfire"
+    ],
+    "fighter": [
+      "Arcane Archer",
+      "Battle Master",
+      "Cavalier",
+      "Champion",
+      "Echo Knight",
+      "Eldritch Knight",
+      "Psi Warrior",
+      "Rune Knight",
+      "Samurai"
+    ],
+    "monk": [
+      "Way of the Astral Self",
+      "Way of the Drunken Master",
+      "Way of the Four Elements",
+      "Way of the Kensei",
+      "Way of Mercy",
+      "Way of the Open Hand",
+      "Way of Shadow",
+      "Way of the Sun Soul"
+    ],
+    "paladin": [
+      "Oath of Conquest",
+      "Oath of the Crown",
+      "Oath of Devotion",
+      "Oath of Glory",
+      "Oath of the Ancients",
+      "Oath of Redemption",
+      "Oath of Vengeance",
+      "Oath of the Watchers",
+      "Oathbreaker"
+    ],
+    "ranger": [
+      "Beast Master",
+      "Drakewarden",
+      "Fey Wanderer",
+      "Gloom Stalker",
+      "Horizon Walker",
+      "Hunter",
+      "Monster Slayer",
+      "Swarmkeeper"
+    ],
+    "rogue": [
+      "Arcane Trickster",
+      "Assassin",
+      "Inquisitive",
+      "Mastermind",
+      "Phantom",
+      "Scout",
+      "Soulknife",
+      "Swashbuckler",
+      "Thief"
+    ],
+    "sorcerer": [
+      "Aberrant Mind",
+      "Clockwork Soul",
+      "Draconic Bloodline",
+      "Divine Soul",
+      "Lunar Sorcery",
+      "Shadow Magic",
+      "Storm Sorcery",
+      "Wild Magic"
+    ],
+    "warlock": [
+      "The Archfey",
+      "The Celestial",
+      "The Fathomless",
+      "The Fiend",
+      "The Genie",
+      "The Great Old One",
+      "The Hexblade",
+      "The Undead",
+      "The Undying"
+    ],
+    "wizard": [
+      "Bladesinging",
+      "Chronurgy Magic",
+      "Graviturgy Magic",
+      "Order of Scribes",
+      "School of Abjuration",
+      "School of Conjuration",
+      "School of Divination",
+      "School of Enchantment",
+      "School of Evocation",
+      "School of Illusion",
+      "School of Necromancy",
+      "School of Transmutation",
+      "War Magic"
+    ]
+  },
+
+  "available_at_level": {
+    "barbarian": 3,
+    "bard": 3,
+    "cleric": 1,
+    "druid": 2,
+    "fighter": 3,
+    "monk": 3,
+    "paladin": 3,
+    "ranger": 3,
+    "rogue": 3,
+    "sorcerer": 1,
+    "warlock": 1,
+    "wizard": 2
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "elara-test-1782057980",
+  "name": "Elara Test",
+  "subtitle": "High Elf · Wizard · Lv 2",
+  "saved_at": "2026-06-21 18:23",
+  "data": {
+    "name": "Elara Test",
+    "race": "High Elf",
+    "character_class": "Wizard",
+    "subclass": "School of Evocation",
+    "level": 2,
+    "alignment": "Caotico Buono",
+    "background": "Sage",
+    "abilities": {
+      "strength": 8,
+      "dexterity": 14,
+      "constitution": 12,
+      "intelligence": 17,
+      "wisdom": 11,
+      "charisma": 10
+    },
+    "class_features": [
+      {
+        "name": "Spellcasting",
+        "source": "classe",
+        "description": "Elara è un incantatore di livello 5, dotato di una saviezza che le permette di lanciare incantesimi con un danno magico. Il suo tiro salvezza per difendersi dai cantrichi è di DC13 e ha un bonus di +5 a colpi magici."
+      },
+      {
+        "name": "Arcane Recovery",
+        "source": "classe",
+        "description": "Elara può recuperare 2d4+2 punti di forza magica perpendicolari, una volta al giorno. Questa abilità la rende più resistente alle sfide magiche."
+      },
+      {
+        "name": "Arcane Tradition",
+        "source": "classe",
+        "description": "La tradizione evocativa le permette di amplificare i danni dei suoi incantesimi fino a doppiarli. Questa abilità è attiva quando Elara prepara incantesimi da sua lista."
+      }
+    ],
+    "racial_traits": [
+      {
+        "name": "Fey Ancestry",
+        "source": "razza",
+        "description": "Elara ha vantaggi su salvezze contro l'incantesimo di fascino e non può essere addormentata da magiche. Inoltre, i suoi antenati fai hanno permesso a Elara di acquisire una vista notturna fino a 120 metri."
+      },
+      {
+        "name": "Misty Step",
+        "source": "sottoclasse",
+        "description": "Una volta al giorno, Elara può usare il misty step per scomparire in un bagliore di nebbia e ricomparire a 30 metri da dove si trovava. Questa abilità è particolarmente utile per scappare o sorprendere i nemici."
+      }
+    ],
+    "proficiencies": [
+      "Armi: Longsword, shortsword, shortbow, longbow",
+      "Scuola di linguaggio: Elvish, Undercommon"
+    ],
+    "skills": [
+      "Percezione +2, Senso dell'Intrigo +4"
+    ],
+    "spells": [
+      {
+        "name": "Fireball",
+        "level": 1,
+        "school": "Evocation",
+        "casting_time": "1 action",
+        "spell_range": "18 m",
+        "duration": "Instantaneous",
+        "components": "V, S",
+        "description": "Elara lancia una palla di fuoco che esplode in un raggio con 8d6 danni magici. Un soggetto che fallisce il tiro salvezza contro DC13 subisce i danni e viene avvelenato per 2 ore."
+      },
+      {
+        "name": "Explosive Runes",
+        "level": 0,
+        "school": "Evocation",
+        "casting_time": "1 action",
+        "spell_range": "18 m",
+        "duration": "Instantaneous",
+        "components": "V, S",
+        "description": "Elara scrive rune magiche che esplodono quando un nemico entra nel raggio. Questo genera 3d6 danni magici e un'area di effetto per 10 piedi."
+      },
+      {
+        "name": "Mage Hand",
+        "level": 0,
+        "school": "Evocation",
+        "casting_time": "1 action",
+        "spell_range": "9 m",
+        "duration": "Upto 1 minute",
+        "components": "V, S",
+        "description": "Elara invia una mano magica per portare oggetti o fare piccoli lavori. La mano è visibile solo a chi la vede nascosta."
+      }
+    ],
+    "equipment": [
+      "Mantello di sottili fili (valore 150 gp), Lancia da combattimento, Borsa di viaggio con cibo per 4 giorni e acqua purificata per 2 giornate"
+    ],
+    "backstory": "Una maga curiosa."
+  }
+}

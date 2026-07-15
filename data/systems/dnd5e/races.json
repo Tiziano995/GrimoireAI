@@ -1,0 +1,268 @@
+{
+  "races": {
+
+    "human": {
+      "name": { "en": "Human", "it": "Umano", "es": "Humano", "fr": "Humain", "de": "Mensch" },
+      "size": "Medium",
+      "speed": 30,
+      "ability_bonuses": {
+        "all": 1
+      },
+      "traits": [
+        "Extra Language",
+        "Extra Skill"
+      ],
+      "languages": ["Common", "one extra language"]
+    },
+
+    "high_elf": {
+      "name": { "en": "High Elf", "it": "Alto Elfo", "es": "Alto Elfo", "fr": "Haut Elfe", "de": "Hochelfe" },
+      "size": "Medium",
+      "speed": 30,
+      "ability_bonuses": { "dexterity": 2, "intelligence": 1 },
+      "traits": [
+        "Darkvision (60 ft)",
+        "Keen Senses (Perception proficiency)",
+        "Fey Ancestry (advantage vs charm, immune to magic sleep)",
+        "Trance (4 hours instead of sleep)",
+        "Elf Weapon Training (longswords, shortswords, shortbows, longbows)",
+        "Cantrip (1 wizard cantrip from Intelligence)",
+        "Extra Language"
+      ],
+      "languages": ["Common", "Elvish", "one extra language"]
+    },
+
+    "wood_elf": {
+      "name": { "en": "Wood Elf", "it": "Elfo del Bosco", "es": "Elfo del Bosque", "fr": "Elfe des Bois", "de": "Waldelfe" },
+      "size": "Medium",
+      "speed": 35,
+      "ability_bonuses": { "dexterity": 2, "wisdom": 1 },
+      "traits": [
+        "Darkvision (60 ft)",
+        "Keen Senses (Perception proficiency)",
+        "Fey Ancestry",
+        "Trance",
+        "Elf Weapon Training",
+        "Fleet of Foot (speed 35 ft)",
+        "Mask of the Wild (hide in natural conditions)"
+      ],
+      "languages": ["Common", "Elvish"]
+    },
+
+    "drow": {
+      "name": { "en": "Drow (Dark Elf)", "it": "Elfo Oscuro (Drow)", "es": "Elfo Oscuro", "fr": "Drow", "de": "Drow" },
+      "size": "Medium",
+      "speed": 30,
+      "ability_bonuses": { "dexterity": 2, "charisma": 1 },
+      "traits": [
+        "Superior Darkvision (120 ft)",
+        "Keen Senses",
+        "Fey Ancestry",
+        "Trance",
+        "Sunlight Sensitivity (disadvantage in sunlight)",
+        "Drow Magic (Dancing Lights cantrip; Faerie Fire and Darkness 1/day at higher levels)",
+        "Drow Weapon Training (rapiers, shortswords, hand crossbows)"
+      ],
+      "languages": ["Common", "Elvish"]
+    },
+
+    "hill_dwarf": {
+      "name": { "en": "Hill Dwarf", "it": "Nano delle Colline", "es": "Enano de las Colinas", "fr": "Nain des Collines", "de": "Hügelzwerg" },
+      "size": "Medium",
+      "speed": 25,
+      "ability_bonuses": { "constitution": 2, "wisdom": 1 },
+      "traits": [
+        "Darkvision (60 ft)",
+        "Dwarven Resilience (advantage vs poison, resistance to poison damage)",
+        "Dwarven Combat Training (axes, hammers)",
+        "Tool Proficiency (Smith's, brewer's, or mason's tools)",
+        "Stonecunning (double proficiency on History checks about stonework)",
+        "Dwarven Toughness (+1 HP per level)"
+      ],
+      "languages": ["Common", "Dwarvish"]
+    },
+
+    "mountain_dwarf": {
+      "name": { "en": "Mountain Dwarf", "it": "Nano delle Montagne", "es": "Enano de la Montaña", "fr": "Nain des Montagnes", "de": "Bergzwerg" },
+      "size": "Medium",
+      "speed": 25,
+      "ability_bonuses": { "constitution": 2, "strength": 2 },
+      "traits": [
+        "Darkvision (60 ft)",
+        "Dwarven Resilience",
+        "Dwarven Combat Training",
+        "Tool Proficiency",
+        "Stonecunning",
+        "Dwarven Armor Training (light and medium armor)"
+      ],
+      "languages": ["Common", "Dwarvish"]
+    },
+
+    "lightfoot_halfling": {
+      "name": { "en": "Lightfoot Halfling", "it": "Halfling Piediveloci", "es": "Mediano Pies Ligeros", "fr": "Halfelin Pied-léger", "de": "Leichtfuß-Halbling" },
+      "size": "Small",
+      "speed": 25,
+      "ability_bonuses": { "dexterity": 2, "charisma": 1 },
+      "traits": [
+        "Lucky (reroll 1s on attack rolls, ability checks, saving throws)",
+        "Brave (advantage vs frightened)",
+        "Halfling Nimbleness (move through larger creatures' space)",
+        "Naturally Stealthy (hide behind larger creatures)"
+      ],
+      "languages": ["Common", "Halfling"]
+    },
+
+    "stout_halfling": {
+      "name": { "en": "Stout Halfling", "it": "Halfling Grassocresta", "es": "Mediano Robusto", "fr": "Halfelin Robuste", "de": "Stämmiger Halbling" },
+      "size": "Small",
+      "speed": 25,
+      "ability_bonuses": { "dexterity": 2, "constitution": 1 },
+      "traits": [
+        "Lucky",
+        "Brave",
+        "Halfling Nimbleness",
+        "Stout Resilience (advantage vs poison, resistance to poison damage)"
+      ],
+      "languages": ["Common", "Halfling"]
+    },
+
+    "rock_gnome": {
+      "name": { "en": "Rock Gnome", "it": "Gnomo delle Rocce", "es": "Gnomo de Roca", "fr": "Gnome des Roches", "de": "Felsgnome" },
+      "size": "Small",
+      "speed": 25,
+      "ability_bonuses": { "intelligence": 2, "constitution": 1 },
+      "traits": [
+        "Darkvision (60 ft)",
+        "Gnome Cunning (advantage on INT/WIS/CHA saving throws vs magic)",
+        "Artificer's Lore (double proficiency on History checks about magic items)",
+        "Tinker (construct tiny clockwork devices)"
+      ],
+      "languages": ["Common", "Gnomish"]
+    },
+
+    "forest_gnome": {
+      "name": { "en": "Forest Gnome", "it": "Gnomo delle Foreste", "es": "Gnomo del Bosque", "fr": "Gnome des Forêts", "de": "Waldgnome" },
+      "size": "Small",
+      "speed": 25,
+      "ability_bonuses": { "intelligence": 2, "dexterity": 1 },
+      "traits": [
+        "Darkvision (60 ft)",
+        "Gnome Cunning",
+        "Natural Illusionist (Minor Illusion cantrip)",
+        "Speak with Small Beasts"
+      ],
+      "languages": ["Common", "Gnomish"]
+    },
+
+    "half_elf": {
+      "name": { "en": "Half-Elf", "it": "Mezzelfo", "es": "Semielfo", "fr": "Demi-Elfe", "de": "Halbelf" },
+      "size": "Medium",
+      "speed": 30,
+      "ability_bonuses": { "charisma": 2, "two_others": 1 },
+      "traits": [
+        "Darkvision (60 ft)",
+        "Fey Ancestry",
+        "Skill Versatility (proficiency in 2 skills of your choice)",
+        "Extra Language"
+      ],
+      "languages": ["Common", "Elvish", "one extra language"]
+    },
+
+    "half_orc": {
+      "name": { "en": "Half-Orc", "it": "Mezzorco", "es": "Semiorco", "fr": "Demi-Orc", "de": "Halbork" },
+      "size": "Medium",
+      "speed": 30,
+      "ability_bonuses": { "strength": 2, "constitution": 1 },
+      "traits": [
+        "Darkvision (60 ft)",
+        "Menacing (Intimidation proficiency)",
+        "Relentless Endurance (drop to 1 HP instead of 0 once per long rest)",
+        "Savage Attacks (extra die on critical hits with melee weapons)"
+      ],
+      "languages": ["Common", "Orc"]
+    },
+
+    "tiefling": {
+      "name": { "en": "Tiefling", "it": "Tiefling", "es": "Tiefling", "fr": "Tieffelin", "de": "Tiefling" },
+      "size": "Medium",
+      "speed": 30,
+      "ability_bonuses": { "intelligence": 1, "charisma": 2 },
+      "traits": [
+        "Darkvision (60 ft)",
+        "Hellish Resistance (resistance to fire damage)",
+        "Infernal Legacy (Thaumaturgy cantrip; Hellish Rebuke 1/day at 3rd; Darkness 1/day at 5th)"
+      ],
+      "languages": ["Common", "Infernal"]
+    },
+
+    "dragonborn": {
+      "name": { "en": "Dragonborn", "it": "Draconico", "es": "Dracónido", "fr": "Draconide", "de": "Drachenkind" },
+      "size": "Medium",
+      "speed": 30,
+      "ability_bonuses": { "strength": 2, "charisma": 1 },
+      "traits": [
+        "Draconic Ancestry (choose dragon type: determines breath weapon damage type and resistance)",
+        "Breath Weapon (choose line or cone, damage based on ancestry)",
+        "Damage Resistance (resistance to ancestry damage type)"
+      ],
+      "languages": ["Common", "Draconic"]
+    },
+
+    "aasimar": {
+      "name": { "en": "Aasimar", "it": "Aasimar", "es": "Aasimar", "fr": "Aasimar", "de": "Aasimar" },
+      "size": "Medium",
+      "speed": 30,
+      "ability_bonuses": { "charisma": 2 },
+      "traits": [
+        "Darkvision (60 ft)",
+        "Celestial Resistance (resistance to necrotic and radiant damage)",
+        "Healing Hands (restore HP equal to level, 1/long rest)",
+        "Light Bearer (Light cantrip)"
+      ],
+      "languages": ["Common", "Celestial"],
+      "subraces": ["Protector Aasimar (+1 WIS)", "Scourge Aasimar (+1 CON)", "Fallen Aasimar (+1 STR)"]
+    },
+
+    "genasi_fire": {
+      "name": { "en": "Fire Genasi", "it": "Genasi del Fuoco", "es": "Genasi de Fuego", "fr": "Genasi du Feu", "de": "Feuer-Genasi" },
+      "size": "Medium",
+      "speed": 30,
+      "ability_bonuses": { "constitution": 2, "intelligence": 1 },
+      "traits": [
+        "Darkvision (60 ft)",
+        "Fire Resistance",
+        "Reach to the Blaze (Produce Flame cantrip; Burning Hands 1/day at 3rd level)"
+      ],
+      "languages": ["Common", "Primordial"]
+    },
+
+    "goliath": {
+      "name": { "en": "Goliath", "it": "Goliath", "es": "Goliath", "fr": "Goliath", "de": "Goliath" },
+      "size": "Medium",
+      "speed": 30,
+      "ability_bonuses": { "strength": 2, "constitution": 1 },
+      "traits": [
+        "Natural Athlete (Athletics proficiency)",
+        "Stone's Endurance (reduce damage by 1d12+CON mod, 1/short or long rest)",
+        "Powerful Build (count as Large for carrying capacity)",
+        "Mountain Born (adapted to high altitude and cold)"
+      ],
+      "languages": ["Common", "Giant"]
+    },
+
+    "tabaxi": {
+      "name": { "en": "Tabaxi", "it": "Tabaxi", "es": "Tabaxi", "fr": "Tabaxi", "de": "Tabaxi" },
+      "size": "Medium",
+      "speed": 30,
+      "ability_bonuses": { "dexterity": 2, "charisma": 1 },
+      "traits": [
+        "Darkvision (60 ft)",
+        "Feline Agility (double speed until end of turn, then must stop; 1/short rest)",
+        "Cat's Claws (climbing speed 20 ft; 1d4 slashing claws)",
+        "Cat's Talent (Perception and Stealth proficiency)"
+      ],
+      "languages": ["Common", "one extra language"]
+    }
+
+  }
+}

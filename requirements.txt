@@ -1,0 +1,46 @@
+# =============================================================================
+# GRIMOIREAI 0.2.5 — Dipendenze Python
+# =============================================================================
+# Installazione (dentro la venv del progetto):
+#   pip install -r requirements.txt
+#
+# NOTA su PyTorch/CUDA: torch viene installato come dipendenza di
+# sentence-transformers. Per la GPU NVIDIA (es. RTX 50xx) installa la build
+# CUDA PRIMA di questo file, dall'indice ufficiale:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+# =============================================================================
+
+# --- Interfaccia web ---
+streamlit>=1.40.0
+
+# --- Orchestrazione AI (LangChain 1.x) ---
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-openai>=0.2.0           # Client OpenAI-compatibile (anche per LM Studio)
+langchain-huggingface>=0.1.0      # Wrapper embeddings HuggingFace
+langchain-chroma>=0.1.4           # Wrapper vectorstore Chroma
+langchain-text-splitters>=0.3.0   # Suddivisione dei documenti in chunk
+
+# --- Database vettoriale ---
+chromadb>=0.5.0
+
+# --- Embeddings (modello BGE-M3 multilingua) ---
+sentence-transformers>=3.0.0
+
+# --- Caricamento e parsing PDF ---
+pypdf>=4.0.0                       # Estrazione testo per il RAG
+pymupdf>=1.24.0                    # Rendering pagine PDF (sezione Consulta Manuali)
+
+# --- Validazione output AI ---
+pydantic>=2.7.0
+pydantic-settings>=2.3.0          # Lettura tipizzata del file .env
+
+# --- Generazione PDF schede ---
+fpdf2>=2.7.9
+
+# --- Client OpenAI diretto (immagini DALL-E 3 / gpt-image-1) ---
+openai>=1.40.0
+
+# --- Variabili d'ambiente ---
+python-dotenv>=1.0.0
