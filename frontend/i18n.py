@@ -5,7 +5,7 @@
 # ETICHETTE dell'interfaccia (titoli, bottoni, messaggi).
 #
 # Uso:  from frontend.i18n import t
-#       t("generate", lang)   →  "Genera" / "Generate" / ...
+#       t("save", lang)   →  "Salva" / "Save" / ...
 #
 # Se una chiave manca in una lingua, si ripiega su inglese, poi sulla chiave.
 # =============================================================================
@@ -40,7 +40,6 @@ TR = {
     "unit_system": {"it": "Unità di misura", "en": "Units", "es": "Unidades", "fr": "Unités", "de": "Einheiten"},
     "unit_imperial": {"it": "Imperiale (piedi, libbre)", "en": "Imperial (feet, pounds)", "es": "Imperial (pies, libras)", "fr": "Impérial (pieds, livres)", "de": "Imperial (Fuß, Pfund)"},
     "unit_metric": {"it": "Metrico (metri, kg)", "en": "Metric (meters, kg)", "es": "Métrico (metros, kg)", "fr": "Métrique (mètres, kg)", "de": "Metrisch (Meter, kg)"},
-    "generate": {"it": "Genera", "en": "Generate", "es": "Generar", "fr": "Générer", "de": "Generieren"},
     "loading": {"it": "Generazione in corso...", "en": "Generating...", "es": "Generando...", "fr": "Génération...", "de": "Wird generiert..."},
     "error": {"it": "Errore", "en": "Error", "es": "Error", "fr": "Erreur", "de": "Fehler"},
     "level": {"it": "Livello", "en": "Level", "es": "Nivel", "fr": "Niveau", "de": "Stufe"},
@@ -122,7 +121,6 @@ TR = {
     "export_pdf": {"it": "📄 Esporta in PDF", "en": "📄 Export to PDF", "es": "📄 Exportar a PDF", "fr": "📄 Exporter en PDF", "de": "📄 Als PDF exportieren"},
 
     # --- Immagini ---
-    "portrait": {"it": "Ritratto", "en": "Portrait", "es": "Retrato", "fr": "Portrait", "de": "Porträt"},
     "generate_portrait": {"it": "🎨 Genera Ritratto", "en": "🎨 Generate Portrait", "es": "🎨 Generar Retrato", "fr": "🎨 Générer le Portrait", "de": "🎨 Porträt generieren"},
     "generate_map": {"it": "🗺️ Genera Mappa", "en": "🗺️ Generate Map", "es": "🗺️ Generar Mapa", "fr": "🗺️ Générer la Carte", "de": "🗺️ Karte generieren"},
     "map_description": {"it": "Descrivi la mappa", "en": "Describe the map", "es": "Describe el mapa", "fr": "Décrivez la carte", "de": "Beschreibe die Karte"},

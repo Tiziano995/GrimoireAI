@@ -7,10 +7,10 @@
 # =============================================================================
 
 from data import loader as L
-from rag.vectorstore import search
 from schemas.npc import NPC
+from services._common import gather_context, language_rule, normalize_subclass, unit_block
 from services.structured import generate_structured
-from services.units import unit_instruction, convert_text
+from services.units import convert_text, convert_stat_block
 
 
 def generate_npc(
@@ -27,9 +27,7 @@ def generate_npc(
     """Genera un NPC completo con elementi narrativi e blocco statistiche."""
     print(f"[NPC] {race} {npc_class} Lv{level} | {language}")
 
-    sub = subclass if subclass and subclass not in (
-        "Nessuna", "Nessuna / Non ancora disponibile", "Altro (personalizzato)"
-    ) else ""
+    sub = normalize_subclass(subclass)
 
     # Identità da iniettare nel prompt
     identity = []
@@ -56,16 +54,11 @@ def generate_npc(
             )
 
     # Contesto RAG (utile per mostri/PNG presenti nei manuali)
-    context = ""
-    if session_id:
-        chunks = []
-        for q in [f"{race} {npc_class} stat block", f"{npc_class} abilities actions"]:
-            for doc in search(session_id, q, k=2):
-                chunks.append(doc.page_content)
-        context = "\n\n".join(chunks[:6])
-
-    units_part = unit_instruction(unit_system)
-    units_block = f"{units_part}\n\n" if units_part else ""
+    context = gather_context(
+        session_id,
+        [f"{race} {npc_class} stat block", f"{npc_class} abilities actions"],
+        limit=6,
+    )
 
     instruction = (
         f"Crea un NPC completo per D&D 5e. {identity_part}"
@@ -76,9 +69,8 @@ def generate_npc(
         f"(stat_block) completo per D&D 5e con hp, ac, speed, cr, le sei "
         f"caratteristiche, eventuali saves/skills/senses/languages e una lista "
         f"'actions' (ogni azione con nome, bonus/CD, danno e tipo).\n\n"
-        f"{units_block}"
-        f"LINGUA: i NOMI propri (azioni, armi, capacità come 'Multiattack', 'Bite') "
-        f"restano in inglese; le DESCRIZIONI e il testo narrativo in {language}."
+        f"{unit_block(unit_system)}"
+        f"{language_rule(language)}"
     )
 
     npc = generate_structured(
@@ -100,7 +92,4 @@ def _convert_npc_units(npc: NPC) -> None:
     npc.personality = convert_text(npc.personality, "metric")
     npc.motivation = convert_text(npc.motivation, "metric")
     npc.secret = convert_text(npc.secret, "metric")
-    # stat_block è un dict flessibile: convertiamo solo i valori testuali (es. speed "30 ft.").
-    for key, value in npc.stat_block.items():
-        if isinstance(value, str):
-            npc.stat_block[key] = convert_text(value, "metric")
+    convert_stat_block(npc.stat_block)

@@ -5,7 +5,7 @@
 # gioco (nomi di incantesimi, capacità, classi restano nella lingua originale).
 # =============================================================================
 
-from rag.llm import get_llm
+from rag.llm import get_llm, llm_text
 
 
 def translate(text: str, target_language: str = "Italiano") -> str:
@@ -31,4 +31,4 @@ def translate(text: str, target_language: str = "Italiano") -> str:
     )
 
     response = get_llm().invoke(prompt)
-    return response.content if hasattr(response, "content") else str(response)
+    return llm_text(response)

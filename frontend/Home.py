@@ -9,15 +9,10 @@ import _bootstrap  # noqa
 
 import streamlit as st
 
-from frontend.style import apply_theme
-from frontend.common import init_session, render_sidebar
+from frontend.common import setup_page
 from frontend.i18n import t
 
-st.set_page_config(page_title="GrimoireAI", page_icon="📖", layout="wide")
-apply_theme()
-
-init_session()
-lang, system = render_sidebar()
+lang, _ = setup_page("GrimoireAI", "📖")
 
 # -----------------------------------------------------------------------------
 # Contenuto principale

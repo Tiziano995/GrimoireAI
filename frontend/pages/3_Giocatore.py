@@ -15,8 +15,9 @@ from collections import defaultdict
 
 import streamlit as st
 
-from frontend.style import apply_theme
-from frontend.common import init_session, render_sidebar
+from frontend.common import (
+    setup_page, run_service, parchment_card, render_sources, choice_with_custom,
+)
 from frontend.i18n import t
 from data import loader as L
 from services.character_sheet import generate_character, level_up_character
@@ -24,12 +25,7 @@ from services.spell_advisor import explain_spells
 from services.image_gen import generate_portrait, is_available as images_available
 from services import storage
 
-st.set_page_config(page_title="Giocatore — GrimoireAI", page_icon="⚔️", layout="wide")
-apply_theme()
-
-init_session()
-lang, system = render_sidebar()
-session_id = st.session_state["session_id"]
+lang, session_id = setup_page("Giocatore — GrimoireAI", "⚔️")
 
 st.session_state.setdefault("player_sheet", None)
 st.session_state.setdefault("player_spell_answer", None)
@@ -64,20 +60,19 @@ with tab_char:
                 lvl_target = st.number_input(t("new_level", lang), 2, 20, key="pc_levelup_target")
             with lc3:
                 if st.button(t("level_up", lang), key="pc_levelup_btn"):
-                    with st.spinner(t("loading", lang)):
-                        try:
-                            current = storage.load_character(chosen_id)
-                            evolved = level_up_character(
-                                current, int(lvl_target), session_id=session_id,
-                                language=lang, unit_system=st.session_state["unit_system"],
-                            )
-                            st.session_state["player_sheet"] = evolved
-                            st.session_state["player_char_id"] = chosen_id  # stesso PG
-                            storage.save_character(evolved, item_id=chosen_id)
-                            st.success(f"{evolved.name} → Lv {evolved.level}")
-                            st.rerun()
-                        except Exception as e:
-                            st.error(f"{t('error', lang)}: {e}")
+                    evolved = run_service(
+                        lang, lambda: level_up_character(
+                            storage.load_character(chosen_id), int(lvl_target),
+                            session_id=session_id, language=lang,
+                            unit_system=st.session_state["unit_system"],
+                        ),
+                    )
+                    if evolved:
+                        st.session_state["player_sheet"] = evolved
+                        st.session_state["player_char_id"] = chosen_id  # stesso PG
+                        storage.save_character(evolved, item_id=chosen_id)
+                        st.success(f"{evolved.name} → Lv {evolved.level}")
+                        st.rerun()
             if st.button(t("delete", lang), key="pc_delete_btn"):
                 storage.delete_character(chosen_id)
                 st.rerun()
@@ -86,20 +81,12 @@ with tab_char:
     col1, col2, col3 = st.columns([2, 2, 1])
 
     with col1:
-        races = L.get_race_names(lang) + [t("custom_option", lang)]
-        race_choice = st.selectbox(t("race", lang), races, key="pc_race")
-        if race_choice == t("custom_option", lang):
-            race = st.text_input(f"{t('race', lang)} ✏️", key="pc_race_custom")
-        else:
-            race = race_choice
+        race = choice_with_custom(t("race", lang), L.get_race_names(lang),
+                                  lang, key="pc_race")
 
     with col2:
-        classes = L.get_class_names(lang) + [t("custom_option", lang)]
-        class_choice = st.selectbox(t("class", lang), classes, key="pc_class")
-        if class_choice == t("custom_option", lang):
-            char_class = st.text_input(f"{t('class', lang)} ✏️", key="pc_class_custom")
-        else:
-            char_class = class_choice
+        char_class = choice_with_custom(t("class", lang), L.get_class_names(lang),
+                                        lang, key="pc_class")
 
     with col3:
         level = st.number_input(t("level", lang), min_value=1, max_value=20, value=1, key="pc_level")
@@ -108,14 +95,8 @@ with tab_char:
     subclasses = L.get_subclasses(char_class) if char_class else []
     sub_min_level = L.subclass_level(char_class) if char_class else 99
     if subclasses and level >= sub_min_level:
-        sub_options = [t("none_option", lang)] + subclasses + [t("custom_option", lang)]
-        sub_choice = st.selectbox(t("subclass", lang), sub_options, key="pc_sub")
-        if sub_choice == t("custom_option", lang):
-            subclass = st.text_input(f"{t('subclass', lang)} ✏️", key="pc_sub_custom")
-        elif sub_choice == t("none_option", lang):
-            subclass = ""
-        else:
-            subclass = sub_choice
+        subclass = choice_with_custom(t("subclass", lang), subclasses,
+                                      lang, key="pc_sub", allow_none=True)
     else:
         subclass = ""
 
@@ -136,19 +117,17 @@ with tab_char:
     # --- Generazione ---
     can_gen = bool(race and char_class)
     if st.button(t("generate_character", lang), type="primary", disabled=not can_gen):
-        with st.spinner(t("loading", lang)):
-            try:
-                sheet = generate_character(
-                    race=race, char_class=char_class, level=int(level),
-                    subclass=subclass, alignment=alignment, brief=brief,
-                    session_id=session_id, language=lang,
-                    unit_system=st.session_state["unit_system"],
-                )
-                st.session_state["player_sheet"] = sheet
-                st.session_state["player_char_id"] = None     # PG nuovo, non ancora salvato
-                st.session_state["player_portrait"] = None
-            except Exception as e:
-                st.error(f"{t('error', lang)}: {e}")
+        sheet = run_service(
+            lang, generate_character,
+            race=race, char_class=char_class, level=int(level),
+            subclass=subclass, alignment=alignment, brief=brief,
+            session_id=session_id, language=lang,
+            unit_system=st.session_state["unit_system"],
+        )
+        if sheet:
+            st.session_state["player_sheet"] = sheet
+            st.session_state["player_char_id"] = None     # PG nuovo, non ancora salvato
+            st.session_state["player_portrait"] = None
 
     # -----------------------------------------------------------------------
     # VISUALIZZAZIONE SCHEDA
@@ -160,80 +139,77 @@ with tab_char:
         if st.session_state["player_portrait"]:
             st.image(st.session_state["player_portrait"], width=280, caption=s.name)
 
-        st.markdown('<div class="parchment-card">', unsafe_allow_html=True)
+        with parchment_card():
+            sub_str = f" · {s.subclass}" if s.subclass else ""
+            align_str = f" · {s.alignment}" if s.alignment else ""
+            st.markdown(f"## ⚔️ {s.name}")
+            st.markdown(f"**{s.race} · {s.character_class}{sub_str} · {t('level', lang)} {s.level} · {s.background}{align_str}**")
 
-        sub_str = f" · {s.subclass}" if s.subclass else ""
-        align_str = f" · {s.alignment}" if s.alignment else ""
-        st.markdown(f"## ⚔️ {s.name}")
-        st.markdown(f"**{s.race} · {s.character_class}{sub_str} · {t('level', lang)} {s.level} · {s.background}{align_str}**")
+            # Caratteristiche
+            st.markdown(f"### {t('abilities', lang)}")
+            ab = s.abilities
+            names = ["FOR", "DES", "COS", "INT", "SAG", "CAR"]
+            vals = [ab.strength, ab.dexterity, ab.constitution, ab.intelligence, ab.wisdom, ab.charisma]
+            cols = st.columns(6)
+            for col, name, val in zip(cols, names, vals):
+                mod = (val - 10) // 2
+                sign = "+" if mod >= 0 else ""
+                col.metric(name, val, f"{sign}{mod}")
 
-        # Caratteristiche
-        st.markdown(f"### {t('abilities', lang)}")
-        ab = s.abilities
-        names = ["FOR", "DES", "COS", "INT", "SAG", "CAR"]
-        vals = [ab.strength, ab.dexterity, ab.constitution, ab.intelligence, ab.wisdom, ab.charisma]
-        cols = st.columns(6)
-        for col, name, val in zip(cols, names, vals):
-            mod = (val - 10) // 2
-            sign = "+" if mod >= 0 else ""
-            col.metric(name, val, f"{sign}{mod}")
+            # Capacità di classe
+            if s.class_features:
+                st.markdown(f"### 🏹 {t('class_features', lang)}")
+                for feat in s.class_features:
+                    with st.expander(f"**{feat.name}**"):
+                        st.markdown(feat.description)
 
-        # Capacità di classe
-        if s.class_features:
-            st.markdown(f"### 🏹 {t('class_features', lang)}")
-            for feat in s.class_features:
-                with st.expander(f"**{feat.name}**"):
-                    st.markdown(feat.description)
+            # Tratti razziali
+            if s.racial_traits:
+                st.markdown(f"### 🧬 {t('racial_traits', lang)} — {s.race}")
+                for tr in s.racial_traits:
+                    with st.expander(f"**{tr.name}**"):
+                        st.markdown(tr.description)
 
-        # Tratti razziali
-        if s.racial_traits:
-            st.markdown(f"### 🧬 {t('racial_traits', lang)} — {s.race}")
-            for tr in s.racial_traits:
-                with st.expander(f"**{tr.name}**"):
-                    st.markdown(tr.description)
+            # Competenze e abilità
+            cc1, cc2 = st.columns(2)
+            with cc1:
+                if s.proficiencies:
+                    st.markdown(f"**{t('proficiencies', lang)}:**")
+                    st.markdown("  ·  ".join(f"`{p}`" for p in s.proficiencies))
+            with cc2:
+                if s.skills:
+                    st.markdown(f"**{t('skills', lang)}:**")
+                    st.markdown("  ·  ".join(f"`{sk}`" for sk in s.skills))
 
-        # Competenze e abilità
-        cc1, cc2 = st.columns(2)
-        with cc1:
-            if s.proficiencies:
-                st.markdown(f"**{t('proficiencies', lang)}:**")
-                st.markdown("  ·  ".join(f"`{p}`" for p in s.proficiencies))
-        with cc2:
-            if s.skills:
-                st.markdown(f"**{t('skills', lang)}:**")
-                st.markdown("  ·  ".join(f"`{sk}`" for sk in s.skills))
+            # Equipaggiamento
+            if s.equipment:
+                st.markdown(f"**{t('equipment', lang)}:**")
+                st.markdown("  ·  ".join(f"`{it}`" for it in s.equipment))
 
-        # Equipaggiamento
-        if s.equipment:
-            st.markdown(f"**{t('equipment', lang)}:**")
-            st.markdown("  ·  ".join(f"`{it}`" for it in s.equipment))
+            # Incantesimi raggruppati per livello
+            if s.spells:
+                st.markdown(f"### ✨ {t('spells', lang)}")
+                by_level = defaultdict(list)
+                for sp in s.spells:
+                    by_level[sp.level].append(sp)
+                for lvl in sorted(by_level):
+                    group = by_level[lvl]
+                    label = (f"🌟 {t('cantrips', lang)} ({len(group)})" if lvl == 0
+                             else f"📖 {t('level', lang)} {lvl} ({len(group)})")
+                    with st.expander(label, expanded=(lvl == 0)):
+                        for sp in group:
+                            st.markdown(f"#### {sp.name}")
+                            meta = [x for x in [sp.school, sp.casting_time, sp.spell_range, sp.duration] if x]
+                            if meta:
+                                st.caption("  ·  ".join(meta))
+                            if sp.components:
+                                st.caption(f"Componenti: {sp.components}")
+                            st.markdown(sp.description)
 
-        # Incantesimi raggruppati per livello
-        if s.spells:
-            st.markdown(f"### ✨ {t('spells', lang)}")
-            by_level = defaultdict(list)
-            for sp in s.spells:
-                by_level[sp.level].append(sp)
-            for lvl in sorted(by_level):
-                group = by_level[lvl]
-                label = (f"🌟 {t('cantrips', lang)} ({len(group)})" if lvl == 0
-                         else f"📖 {t('level', lang)} {lvl} ({len(group)})")
-                with st.expander(label, expanded=(lvl == 0)):
-                    for sp in group:
-                        st.markdown(f"#### {sp.name}")
-                        meta = [x for x in [sp.school, sp.casting_time, sp.spell_range, sp.duration] if x]
-                        if meta:
-                            st.caption("  ·  ".join(meta))
-                        if sp.components:
-                            st.caption(f"Componenti: {sp.components}")
-                        st.markdown(sp.description)
-
-        # Storia
-        if s.backstory:
-            st.markdown(f"### 📜 {t('backstory', lang)}")
-            st.markdown(f"_{s.backstory}_")
-
-        st.markdown('</div>', unsafe_allow_html=True)
+            # Storia
+            if s.backstory:
+                st.markdown(f"### 📜 {t('backstory', lang)}")
+                st.markdown(f"_{s.backstory}_")
 
         # -------------------------------------------------------------------
         # AZIONI: Salva · Ritratto · PDF
@@ -254,31 +230,26 @@ with tab_char:
         with ac2:
             if images_available():
                 if st.button(t("generate_portrait", lang), key="pc_portrait"):
-                    with st.spinner(t("loading", lang)):
-                        try:
-                            desc = f"{s.race} {s.character_class}, {s.name}, {s.alignment}"
-                            img = generate_portrait(desc)
-                            st.session_state["player_portrait"] = img
-                            if st.session_state["player_char_id"]:
-                                storage.save_image("characters", st.session_state["player_char_id"], img)
-                            st.rerun()
-                        except Exception as e:
-                            st.error(f"{t('error', lang)}: {e}")
+                    desc = f"{s.race} {s.character_class}, {s.name}, {s.alignment}"
+                    img = run_service(lang, generate_portrait, desc)
+                    if img:
+                        st.session_state["player_portrait"] = img
+                        if st.session_state["player_char_id"]:
+                            storage.save_image("characters", st.session_state["player_char_id"], img)
+                        st.rerun()
             else:
                 st.caption(t("openai_required", lang))
 
-        # Export PDF
+        # Export PDF (import lazy: fpdf2 si carica solo se serve)
         with ac3:
             if st.button(t("export_pdf", lang), key="pc_pdf"):
-                try:
-                    from services.pdf_export import character_to_pdf
-                    pdf_bytes = character_to_pdf(s)
+                from services.pdf_export import character_to_pdf
+                pdf_bytes = run_service(lang, character_to_pdf, s)
+                if pdf_bytes:
                     st.download_button(
                         "⬇️ PDF", data=pdf_bytes,
                         file_name=f"{s.name}.pdf", mime="application/pdf",
                     )
-                except Exception as e:
-                    st.error(f"{t('error', lang)}: {e}")
 
 # ===========================================================================
 # TAB 2 — CONSULENTE INCANTESIMI
@@ -287,21 +258,12 @@ with tab_spell:
     st.markdown(f"### {t('tab_spells', lang)}")
     question = st.text_input(t("spell_question", lang), key="spell_q")
     if st.button(t("consult", lang), type="primary", disabled=not question):
-        with st.spinner(t("loading", lang)):
-            try:
-                st.session_state["player_spell_answer"] = explain_spells(session_id, question, lang)
-            except Exception as e:
-                st.error(f"{t('error', lang)}: {e}")
+        result = run_service(lang, explain_spells, session_id, question, lang)
+        if result:
+            st.session_state["player_spell_answer"] = result
 
     ans = st.session_state["player_spell_answer"]
     if ans:
-        st.markdown('<div class="parchment-card">', unsafe_allow_html=True)
-        st.markdown(ans["answer"])
-        st.markdown('</div>', unsafe_allow_html=True)
-        if ans.get("context"):
-            with st.expander(t("sources", lang)):
-                for i, doc in enumerate(ans["context"], 1):
-                    manual = doc.metadata.get("manual", "?")
-                    page = doc.metadata.get("page", "?")
-                    st.markdown(f"**{i}** — {manual}, p. {page}")
-                    st.text(doc.page_content[:250] + "...")
+        with parchment_card():
+            st.markdown(ans["answer"])
+        render_sources(ans.get("context"), lang)

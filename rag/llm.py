@@ -60,3 +60,14 @@ def get_llm() -> ChatOpenAI:
         model=settings.llm_model,
         temperature=settings.llm_temperature,
     )
+
+
+def llm_text(response) -> str:
+    """
+    Estrae il TESTO dalla risposta dell'LLM.
+
+    LangChain restituisce un oggetto messaggio (AIMessage) con il testo in
+    `.content`; in alcuni percorsi può arrivare una stringa semplice. Questo
+    helper uniforma i due casi — prima era copiato in tre servizi diversi.
+    """
+    return response.content if hasattr(response, "content") else str(response)

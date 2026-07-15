@@ -10,18 +10,12 @@ import _bootstrap  # noqa
 
 import streamlit as st
 
-from frontend.style import apply_theme
-from frontend.common import init_session, render_sidebar
+from frontend.common import setup_page
 from frontend.i18n import t
 from rag.ingestion import ingest_pdf_bytes
 from rag.vectorstore import reset_session
 
-st.set_page_config(page_title="Libreria — GrimoireAI", page_icon="📚", layout="wide")
-apply_theme()
-
-init_session()
-lang, system = render_sidebar()
-session_id = st.session_state["session_id"]
+lang, session_id = setup_page("Libreria — GrimoireAI", "📚")
 
 st.title(t("library_title", lang))
 st.markdown(t("library_desc", lang))

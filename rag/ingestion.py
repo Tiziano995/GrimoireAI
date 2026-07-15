@@ -131,6 +131,9 @@ def ingest_srd_folder(force: bool = False) -> int:
 
     if force and existing > 0:
         base_vs.delete_collection()
+        # Il factory è cachato (lru_cache): senza cache_clear() riavremmo la
+        # STESSA istanza appena cancellata invece di una collection nuova.
+        get_base_vectorstore.cache_clear()
         base_vs = get_base_vectorstore()  # ricrea la collection vuota
 
     srd_dir = settings.srd_manual_path

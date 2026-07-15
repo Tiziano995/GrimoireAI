@@ -4,12 +4,12 @@
 # D&D 5e usa unità imperiali (piedi, libbre). Per i giocatori europei è più
 # comodo il sistema metrico (metri, chilogrammi). Questo modulo offre:
 #
-#   1. Funzioni di conversione pure (feet↔metri, libbre↔kg).
+#   1. Funzioni di conversione pure (feet→metri, libbre→kg).
 #   2. unit_instruction(): il testo da iniettare nel prompt così che l'AI
 #      generi i contenuti DIRETTAMENTE nell'unità scelta (approccio primario,
 #      evita conversioni fragili dopo).
-#   3. convert_text(): rete di sicurezza che converte le unità imperiali
-#      eventualmente rimaste in un testo già generato.
+#   3. convert_text() / convert_stat_block(): rete di sicurezza che converte
+#      le unità imperiali eventualmente rimaste nei contenuti già generati.
 #
 # Valori canonici del sistema: "imperial" | "metric".
 # =============================================================================
@@ -33,19 +33,9 @@ def feet_to_meters(feet: float) -> float:
     return round(feet * FEET_TO_METERS, 1)
 
 
-def meters_to_feet(meters: float) -> float:
-    """Converte metri in piedi (arrotondato a 1 decimale)."""
-    return round(meters / FEET_TO_METERS, 1)
-
-
 def pounds_to_kg(pounds: float) -> float:
     """Converte libbre in chilogrammi (arrotondato a 1 decimale)."""
     return round(pounds * POUNDS_TO_KG, 1)
-
-
-def kg_to_pounds(kg: float) -> float:
-    """Converte chilogrammi in libbre (arrotondato a 1 decimale)."""
-    return round(kg / POUNDS_TO_KG, 1)
 
 
 # =============================================================================
@@ -96,3 +86,23 @@ def convert_text(text: str, unit_system: str) -> str:
     text = _FEET_RE.sub(_ft, text)
     text = _POUND_RE.sub(_lb, text)
     return text
+
+
+def convert_stat_block(stat_block: dict) -> None:
+    """
+    Converte in metrico i valori TESTUALI di un blocco statistiche (in-place).
+
+    stat_block è un dict flessibile generato dall'LLM: alcune voci sono numeri
+    (hp, ac), altre stringhe con unità imperiali (speed "30 ft."). Convertiamo
+    solo le stringhe; le liste di dict (es. 'actions') vengono attraversate
+    ricorsivamente perché anche le azioni contengono gittate in piedi.
+    """
+    for key, value in stat_block.items():
+        if isinstance(value, str):
+            stat_block[key] = convert_text(value, "metric")
+        elif isinstance(value, dict):
+            convert_stat_block(value)
+        elif isinstance(value, list):
+            for item in value:
+                if isinstance(item, dict):
+                    convert_stat_block(item)

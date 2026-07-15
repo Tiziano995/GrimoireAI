@@ -14,10 +14,10 @@
 # =============================================================================
 
 from data import loader as L
-from rag.vectorstore import search
 from schemas.character_sheet import CharacterSheet
+from services._common import gather_context, language_rule, normalize_subclass, unit_block
 from services.structured import generate_structured
-from services.units import unit_instruction, convert_text
+from services.units import convert_text
 
 
 def _build_spell_instruction(class_name: str, level: int) -> str:
@@ -92,33 +92,6 @@ def _build_features_instruction(class_name: str, level: int, subclass: str) -> s
     return " ".join(parts)
 
 
-def _gather_context(session_id: str | None, race: str, char_class: str,
-                    level: int, subclass: str) -> str:
-    """Raccoglie dai manuali (RAG) il contesto utile: incantesimi, tratti, capacità."""
-    if not session_id:
-        return ""
-    queries = [
-        f"{char_class} class features level {level}",
-        f"{race} racial traits",
-        f"{char_class} spell list spells",
-        f"{char_class} starting equipment proficiencies",
-    ]
-    if subclass:
-        queries.append(f"{subclass} subclass features")
-
-    seen, chunks = set(), []
-    for q in queries:
-        for doc in search(session_id, q, k=2):
-            fp = doc.page_content[:80]
-            if fp not in seen:
-                seen.add(fp)
-                chunks.append(doc.page_content)
-    # Limitiamo a 5 chunk: con i modelli "reasoning" serve lasciare budget di
-    # token per il ragionamento + il JSON di output (contesto troppo grande →
-    # output troncato/vuoto).
-    return "\n\n".join(chunks[:5])
-
-
 def generate_character(
     race: str,
     char_class: str,
@@ -139,29 +112,33 @@ def generate_character(
     print(f"[CHARACTER] {race} {char_class} ({subclass or '—'}) Lv{level} | {language}")
 
     # Normalizza la sottoclasse (ignora i segnaposto del frontend)
-    sub = subclass if subclass and subclass not in (
-        "Nessuna", "Nessuna / Non ancora disponibile", "Altro (personalizzato)"
-    ) else ""
+    sub = normalize_subclass(subclass)
 
     spell_instruction = _build_spell_instruction(char_class, level)
     features_instruction = _build_features_instruction(char_class, level, sub)
-    context = _gather_context(session_id, race, char_class, level, sub)
+
+    # Contesto RAG: incantesimi, tratti razziali, capacità di classe.
+    queries = [
+        f"{char_class} class features level {level}",
+        f"{race} racial traits",
+        f"{char_class} spell list spells",
+        f"{char_class} starting equipment proficiencies",
+    ]
+    if sub:
+        queries.append(f"{sub} subclass features")
+    context = gather_context(session_id, queries)
 
     sub_part = f" Sottoclasse: {sub}." if sub else ""
     align_part = f" Allineamento: {alignment}." if alignment else ""
     brief_part = f" Note aggiuntive: {brief}." if brief.strip() else ""
-    units_part = unit_instruction(unit_system)
-    units_block = f"{units_part}\n\n" if units_part else ""
 
     instruction = (
         f"Crea una scheda personaggio per D&D 5e. "
         f"Razza: {race}. Classe: {char_class}.{sub_part} Livello: {level}.{align_part}{brief_part}\n\n"
         # --- Regola di lingua ---
-        f"LINGUA: i NOMI propri (incantesimi, capacità, tratti, oggetti) restano "
-        f"nella lingua originale del manuale (inglese per D&D 5e): 'Fireball' NON "
-        f"diventa 'Palla di Fuoco'. Le DESCRIZIONI sono in {language}.\n\n"
+        f"{language_rule(language)}\n\n"
         # --- Unità di misura ---
-        f"{units_block}"
+        f"{unit_block(unit_system)}"
         # --- Feature esatte dai JSON ---
         f"{features_instruction}\n\n"
         # --- Tratti razziali ---

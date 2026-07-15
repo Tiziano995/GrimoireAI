@@ -20,7 +20,7 @@ from typing import TypeVar, Union, get_args, get_origin
 
 from pydantic import BaseModel, ValidationError
 
-from rag.llm import get_llm
+from rag.llm import get_llm, llm_text
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -192,7 +192,7 @@ def generate_structured(
             )
 
         response = llm.invoke(prompt)
-        last_raw = response.content if hasattr(response, "content") else str(response)
+        last_raw = llm_text(response)
 
         try:
             json_str = _extract_json(last_raw)

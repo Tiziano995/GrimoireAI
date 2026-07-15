@@ -20,6 +20,8 @@
 # - Persistente su disco: l'indice sopravvive ai riavvii.
 # =============================================================================
 
+from functools import lru_cache
+
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 
@@ -37,10 +39,21 @@ def _persist_dir() -> str:
     return str(path)
 
 
+# I factory qui sotto sono CACHATI con lru_cache (stesso pattern di rag/llm.py
+# e rag/embeddings.py): costruire un oggetto Chroma significa aprire il database
+# persistente su disco, e prima della cache lo facevamo a OGNI ricerca — anche
+# 8-10 volte per una singola generazione di scheda. Con la cache l'oggetto viene
+# creato una volta sola e riusato; ingestion.py usa gli stessi factory, quindi
+# inserimenti e ricerche condividono la STESSA istanza (nessuna incoerenza).
+# ATTENZIONE: chi cancella una collection (reset_session qui sotto, o il
+# re-index forzato del SRD in ingestion.py) DEVE svuotare la cache con
+# .cache_clear(), altrimenti resterebbe cachato un oggetto che punta a una
+# collection che non esiste più.
+@lru_cache(maxsize=1)
 def get_base_vectorstore() -> Chroma:
     """
     Ritorna il vectorstore della collection di base (SRD).
-    Condiviso da tutte le sessioni.
+    Condiviso da tutte le sessioni. Cachato: una sola istanza per processo.
     """
     return Chroma(
         collection_name=BASE_COLLECTION,
@@ -49,9 +62,11 @@ def get_base_vectorstore() -> Chroma:
     )
 
 
+@lru_cache(maxsize=32)
 def get_session_vectorstore(session_id: str) -> Chroma:
     """
     Ritorna il vectorstore dedicato a una sessione utente.
+    Cachato per session_id: una sola istanza per sessione.
 
     Args:
         session_id: Identificatore univoco della sessione.
@@ -134,3 +149,7 @@ def reset_session(session_id: str) -> None:
         print(f"[VECTORSTORE] Sessione {session_id[:8]} azzerata.")
     except Exception as e:
         print(f"[VECTORSTORE] Impossibile azzerare la sessione: {e}")
+    finally:
+        # Svuota la cache dei factory: l'istanza cachata punta alla collection
+        # appena cancellata; al prossimo uso ne verrà creata una fresca.
+        get_session_vectorstore.cache_clear()

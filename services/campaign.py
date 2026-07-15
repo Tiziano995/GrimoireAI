@@ -8,10 +8,10 @@
 # Usa il RAG (SRD + manuali) per ancorare toni, ambientazioni e statistiche.
 # =============================================================================
 
-from rag.vectorstore import search
 from schemas.campaign import Campaign
+from services._common import gather_context, language_rule, unit_block
 from services.structured import generate_structured
-from services.units import unit_instruction
+from services.units import convert_text, convert_stat_block
 
 
 def _encounter_guidance(num_players: int, party_level: int) -> str:
@@ -49,17 +49,12 @@ def generate_campaign(
     print(f"[CAMPAIGN] {brief[:50]}... | {num_sessions} sess | "
           f"{num_players}p Lv{party_level} | {num_monsters} mostri | {language}")
 
-    context = ""
-    if session_id:
-        chunks = []
-        for q in [brief, "setting lore factions monsters stat block"]:
-            for doc in search(session_id, q, k=2):
-                chunks.append(doc.page_content)
-        context = "\n\n".join(chunks[:5])
+    context = gather_context(
+        session_id,
+        [brief, "setting lore factions monsters stat block"],
+    )
 
     encounter_part = _encounter_guidance(num_players, party_level)
-    units_part = unit_instruction(unit_system)
-    units_block = f"{units_part}\n\n" if units_part else ""
 
     instruction = (
         f"Crea una campagna completa per D&D 5e basata su questo brief del "
@@ -71,14 +66,38 @@ def generate_campaign(
         f"scontri), e un bestiario di {num_monsters} mostri bilanciati per il "
         f"gruppo (ognuno con nome, tipo, CR, descrizione, tattiche e stat_block "
         f"completo).\n\n"
-        f"{units_block}"
-        f"Il testo narrativo in {language}; i nomi delle azioni dei mostri in inglese. "
-        f"Tutto coerente e pronto da giocare."
+        f"{unit_block(unit_system)}"
+        f"{language_rule(language)} Tutto coerente e pronto da giocare."
     )
 
-    return generate_structured(
+    campaign = generate_structured(
         instruction=instruction,
         schema=Campaign,
         context=context,
         language=language,
     )
+
+    # Rete di sicurezza: converte eventuali unità imperiali rimaste.
+    # (Prima MANCAVA: le campagne erano l'unico generatore senza conversione —
+    # con unit_system="metric" il bestiario poteva restare in piedi/libbre.)
+    if unit_system == "metric":
+        _convert_campaign_units(campaign)
+    return campaign
+
+
+def _convert_campaign_units(campaign: Campaign) -> None:
+    """Converte in metrico le unità imperiali rimaste in una campagna (in-place)."""
+    campaign.setting = convert_text(campaign.setting, "metric")
+    campaign.plot_hook = convert_text(campaign.plot_hook, "metric")
+    campaign.villain = convert_text(campaign.villain, "metric")
+    campaign.factions = [convert_text(f, "metric") for f in campaign.factions]
+    campaign.twists = [convert_text(t, "metric") for t in campaign.twists]
+    for sess in campaign.sessions:
+        sess.summary = convert_text(sess.summary, "metric")
+        sess.scenes = [convert_text(s, "metric") for s in sess.scenes]
+        sess.encounters = [convert_text(e, "metric") for e in sess.encounters]
+    # I mostri del bestiario si convertono come quelli di monster.py.
+    for m in campaign.monsters:
+        m.description = convert_text(m.description, "metric")
+        m.tactics = convert_text(m.tactics, "metric")
+        convert_stat_block(m.stat_block)

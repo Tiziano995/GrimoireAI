@@ -9,17 +9,11 @@ import _bootstrap  # noqa
 
 import streamlit as st
 
-from frontend.style import apply_theme
-from frontend.common import init_session, render_sidebar
+from frontend.common import setup_page, run_service, render_sources
 from frontend.i18n import t
 from rag.chain import ask, clear_history
 
-st.set_page_config(page_title="Chat — GrimoireAI", page_icon="💬", layout="wide")
-apply_theme()
-
-init_session()
-lang, system = render_sidebar()
-session_id = st.session_state["session_id"]
+lang, session_id = setup_page("Chat — GrimoireAI", "💬")
 
 st.session_state.setdefault("chat_messages", [])
 
@@ -36,11 +30,7 @@ if st.button(t("new_chat", lang), type="secondary"):
 for msg in st.session_state["chat_messages"]:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
-        if msg.get("sources"):
-            with st.expander(t("sources", lang)):
-                for i, src in enumerate(msg["sources"], 1):
-                    st.markdown(f"**{i}** — {src['manual']}, p. {src['page']}")
-                    st.text(src["text"])
+        render_sources(msg.get("sources"), lang)
 
 # Input dell'utente
 prompt = st.chat_input(t("chat_placeholder", lang))
@@ -50,29 +40,23 @@ if prompt:
         st.markdown(prompt)
 
     with st.chat_message("assistant"):
-        with st.spinner(t("loading", lang)):
-            try:
-                result = ask(session_id, prompt, lang)
-                answer = result["answer"]
-                st.markdown(answer)
+        result = run_service(lang, ask, session_id, prompt, lang)
+        if result:
+            answer = result["answer"]
+            st.markdown(answer)
 
-                # Prepara le fonti per la cronologia
-                sources = [
-                    {
-                        "manual": d.metadata.get("manual", "?"),
-                        "page": d.metadata.get("page", "?"),
-                        "text": d.page_content[:250] + "...",
-                    }
-                    for d in result.get("context", [])
-                ]
-                if sources:
-                    with st.expander(t("sources", lang)):
-                        for i, src in enumerate(sources, 1):
-                            st.markdown(f"**{i}** — {src['manual']}, p. {src['page']}")
-                            st.text(src["text"])
+            # Prepara le fonti come dict: la cronologia deve essere
+            # serializzabile e stabile anche dopo il rerun.
+            sources = [
+                {
+                    "manual": d.metadata.get("manual", "?"),
+                    "page": d.metadata.get("page", "?"),
+                    "text": d.page_content[:250] + "...",
+                }
+                for d in result.get("context", [])
+            ]
+            render_sources(sources, lang)
 
-                st.session_state["chat_messages"].append({
-                    "role": "assistant", "content": answer, "sources": sources,
-                })
-            except Exception as e:
-                st.error(f"{t('error', lang)}: {e}")
+            st.session_state["chat_messages"].append({
+                "role": "assistant", "content": answer, "sources": sources,
+            })

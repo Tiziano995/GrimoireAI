@@ -5,10 +5,10 @@
 # di Sfida. Usa il RAG (SRD + manuali) per ancorare le statistiche alle regole.
 # =============================================================================
 
-from rag.vectorstore import search
 from schemas.monster import Monster
+from services._common import gather_context, language_rule, unit_block
 from services.structured import generate_structured
-from services.units import unit_instruction, convert_text
+from services.units import convert_text, convert_stat_block
 
 
 def generate_monster(
@@ -26,16 +26,10 @@ def generate_monster(
     type_part = f"Tipo di creatura: {creature_type}. " if creature_type else ""
 
     # Contesto RAG: cerca creature simili nei manuali/SRD
-    context = ""
-    if session_id:
-        chunks = []
-        for q in [f"{creature_type} {brief} stat block", f"creature CR {challenge_rating} actions"]:
-            for doc in search(session_id, q, k=2):
-                chunks.append(doc.page_content)
-        context = "\n\n".join(chunks[:5])
-
-    units_part = unit_instruction(unit_system)
-    units_block = f"{units_part}\n\n" if units_part else ""
+    context = gather_context(
+        session_id,
+        [f"{creature_type} {brief} stat block", f"creature CR {challenge_rating} actions"],
+    )
 
     instruction = (
         f"Crea un mostro/creatura completo per D&D 5e. {type_part}{cr_part}"
@@ -44,8 +38,8 @@ def generate_monster(
         f"le tattiche di combattimento, e un blocco statistiche (stat_block) COERENTE con "
         f"il Grado di Sfida {challenge_rating or 'scelto'} (hp, ac, speed, sei caratteristiche, "
         f"saves/skills/senses, resistenze/immunità se sensate, e una lista 'actions').\n\n"
-        f"{units_block}"
-        f"LINGUA: nomi delle azioni in inglese (es. 'Multiattack', 'Bite'); descrizioni in {language}."
+        f"{unit_block(unit_system)}"
+        f"{language_rule(language)}"
     )
 
     monster = generate_structured(
@@ -58,8 +52,6 @@ def generate_monster(
     if unit_system == "metric":
         monster.description = convert_text(monster.description, "metric")
         monster.tactics = convert_text(monster.tactics, "metric")
-        for key, value in monster.stat_block.items():
-            if isinstance(value, str):
-                monster.stat_block[key] = convert_text(value, "metric")
+        convert_stat_block(monster.stat_block)
 
     return monster

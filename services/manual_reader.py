@@ -104,8 +104,13 @@ def render_page(pdf_path: str, page_index: int, dpi: int = 130) -> bytes:
         return pix.tobytes("png")
 
 
+@lru_cache(maxsize=4)
 def get_pdf_bytes(pdf_path: str) -> bytes:
-    """Restituisce i byte del PDF (per il pulsante di download)."""
+    """
+    Restituisce i byte del PDF (per il pulsante di download).
+    In cache: Streamlit riesegue la pagina a ogni interazione e senza cache
+    rileggeremmo l'INTERO file da disco a ogni rerun solo per il download_button.
+    """
     return Path(pdf_path).read_bytes()
 
 

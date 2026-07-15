@@ -6,7 +6,7 @@
 # spiegare effetti, scelte tattiche e regole di lancio.
 # =============================================================================
 
-from rag.llm import get_llm
+from rag.llm import get_llm, llm_text
 from rag.vectorstore import search
 
 
@@ -34,5 +34,4 @@ def explain_spells(session_id: str, question: str, language: str = "Italiano") -
     )
 
     response = get_llm().invoke(prompt)
-    answer = response.content if hasattr(response, "content") else str(response)
-    return {"answer": answer, "context": docs}
+    return {"answer": llm_text(response), "context": docs}

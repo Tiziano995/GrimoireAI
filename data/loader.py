@@ -81,11 +81,6 @@ def _translate(name_dict: dict, code: str) -> str:
 # =============================================================================
 # CLASSI
 # =============================================================================
-def get_class_ids() -> list[str]:
-    """Lista degli id canonici delle classi (es. ['barbarian', 'bard', ...])."""
-    return list(_classes_data()["classes"].keys())
-
-
 def get_class_names(ui_language: str) -> list[str]:
     """Lista dei nomi delle classi tradotti, per i menu a tendina."""
     code = lang_code(ui_language)
@@ -130,32 +125,6 @@ def get_race_names(ui_language: str) -> list[str]:
     code = lang_code(ui_language)
     races = _races_data()["races"]
     return [_translate(r["name"], code) for r in races.values()]
-
-
-@lru_cache(maxsize=None)
-def _build_race_name_index() -> dict[str, str]:
-    """Indice nome→id per le razze (in tutte le lingue)."""
-    index: dict[str, str] = {}
-    for race_id, data in _races_data()["races"].items():
-        index[race_id.lower()] = race_id
-        for translated in data["name"].values():
-            index[translated.lower()] = race_id
-    return index
-
-
-def resolve_race_id(name_or_id: str) -> str | None:
-    """Risolve un nome di razza (in qualsiasi lingua) verso l'id canonico."""
-    if not name_or_id:
-        return None
-    return _build_race_name_index().get(name_or_id.lower().strip())
-
-
-def get_race(name_or_id: str) -> dict | None:
-    """Ritorna il dict completo di una razza dato il nome o l'id."""
-    race_id = resolve_race_id(name_or_id)
-    if race_id is None:
-        return None
-    return _races_data()["races"][race_id]
 
 
 # =============================================================================
