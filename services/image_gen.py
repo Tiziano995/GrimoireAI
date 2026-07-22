@@ -1,28 +1,31 @@
 # =============================================================================
-# SERVICES/IMAGE_GEN.PY — Generazione immagini (ritratti e mappe) via OpenAI
+# SERVICES/IMAGE_GEN.PY — Generazione immagini (ritratti e mappe)
 # =============================================================================
-# Usa l'API immagini di OpenAI per generare:
-#   - Ritratti di personaggi (PG e NPC)
-#   - Mappe fantasy per il Dungeon Master
+# Genera i ritratti dei personaggi (PG e NPC) e le mappe per il Dungeon Master.
 #
-# Il modello si imposta nel .env con IMAGE_MODEL. Supportati:
-#   - gpt-image-2 / gpt-image-1  → restituiscono l'immagine in base64 (b64_json)
-#   - dall-e-3                   → restituisce un URL da scaricare
-# Il codice gestisce entrambi i formati di risposta.
+# ARCHITETTURA A BACKEND MULTIPLI (si sceglie nel .env con IMAGE_BACKEND):
+#   - "hf_api"  → Hugging Face Inference API (default). Modello FLUX.1-schnell,
+#                 gratuito entro i limiti di rate del piano HF. Richiede HF_TOKEN.
+#   - "openai"  → API immagini di OpenAI (gpt-image-2 con ripiego gpt-image-1).
+#                 Richiede OPENAI_API_KEY (servizio a pagamento).
+#   - "local"   → RISERVATO PER IL FUTURO: generazione sul proprio PC con la
+#                 libreria diffusers (es. LCM/SDXL su GPU). Oggi solleva un
+#                 errore esplicativo; il punto di aggancio è _generate().
 #
-# Pattern (come dalla documentazione OpenAI):
-#   resp = client.images.generate(model=..., prompt=...)
-#   img_bytes = base64.b64decode(resp.data[0].b64_json)
+# CONTRATTO: tutte le funzioni pubbliche restituiscono i BYTE PNG dell'immagine.
+# Così le pagine Streamlit (st.image) e storage.save_image lavorano in memoria,
+# senza file temporanei da gestire, qualunque sia il backend.
 #
-# IMPORTANTE: serve una OPENAI_API_KEY valida nel .env (servizio a pagamento).
-# I modelli gpt-image richiedono un'organizzazione OpenAI VERIFICATA.
-# Puntiamo ESPLICITAMENTE a https://api.openai.com/v1 così la richiesta non
-# viene intercettata da LM Studio. Le funzioni restituiscono i BYTE PNG.
+# Gli errori vengono tradotti in ImageGenError con messaggi comprensibili
+# (es. 429 → "troppe richieste"): il frontend li mostra con st.error.
 # =============================================================================
 
 import base64
+import io
 import urllib.request
 
+from huggingface_hub import InferenceClient
+from huggingface_hub.errors import HfHubHTTPError
 from openai import OpenAI
 
 from rag.config import settings
@@ -32,19 +35,61 @@ class ImageGenError(Exception):
     """Errore di generazione immagine (chiave mancante, modello, rete...)."""
 
 
-def _client() -> OpenAI:
-    """Crea il client OpenAI dedicato alle immagini (endpoint ufficiale)."""
-    if not settings.openai_api_key:
+# =============================================================================
+# BACKEND "hf_api" — Hugging Face Inference API
+# =============================================================================
+def _generate_hf(prompt: str, wide: bool) -> bytes:
+    """
+    Genera un'immagine con l'Inference API di Hugging Face.
+
+    text_to_image() restituisce una PIL Image: la convertiamo in PNG in memoria
+    (io.BytesIO) per rispettare il contratto "bytes" del modulo.
+    """
+    if not settings.hf_token:
         raise ImageGenError(
-            "OPENAI_API_KEY mancante nel file .env. La generazione di immagini "
-            "richiede una chiave OpenAI valida (servizio a pagamento)."
+            "HF_TOKEN mancante nel file .env. Crea un token (ruolo Read) su "
+            "https://huggingface.co/settings/tokens e aggiungilo al .env."
         )
-    return OpenAI(
-        base_url="https://api.openai.com/v1",
-        api_key=settings.openai_api_key,
-    )
+
+    client = InferenceClient(model=settings.hf_image_model, token=settings.hf_token)
+    # FLUX accetta dimensioni arbitrarie purché divisibili per 16.
+    width, height = (1536, 1024) if wide else (1024, 1024)
+
+    try:
+        image = client.text_to_image(prompt, width=width, height=height)
+    except HfHubHTTPError as e:
+        # Traduciamo i codici HTTP più comuni in messaggi comprensibili.
+        status = getattr(getattr(e, "response", None), "status_code", None)
+        print(f"[IMAGE_GEN] Inference API HTTP {status}: {e}")
+        if status == 429:
+            raise ImageGenError(
+                "Troppe richieste all'Inference API di Hugging Face: "
+                "riprova tra qualche secondo."
+            ) from e
+        if status == 503:
+            raise ImageGenError(
+                "Il modello si sta caricando sui server Hugging Face: "
+                "riprova tra circa un minuto."
+            ) from e
+        if status in (401, 403):
+            raise ImageGenError(
+                "Token Hugging Face non valido o senza permessi: controlla "
+                "HF_TOKEN nel file .env."
+            ) from e
+        raise ImageGenError(f"Errore dall'Inference API (HTTP {status}): {e}") from e
+    except Exception as e:
+        print(f"[IMAGE_GEN] Inference API: {type(e).__name__}: {e}")
+        raise ImageGenError(f"Errore dall'Inference API: {e}") from e
+
+    # PIL Image → byte PNG in memoria.
+    buf = io.BytesIO()
+    image.save(buf, format="PNG")
+    return buf.getvalue()
 
 
+# =============================================================================
+# BACKEND "openai" — API immagini di OpenAI (gpt-image-2 / gpt-image-1)
+# =============================================================================
 # Modello di RIPIEGO: usato automaticamente se quello configurato fallisce.
 # Perché gpt-image-1 e non dall-e-3? Sull'account OpenAI in uso i modelli
 # dall-e NON esistono più (l'API risponde 400 "model does not exist"): sono
@@ -52,6 +97,22 @@ def _client() -> OpenAI:
 # fratello più semplice/economico di gpt-image-2 ed è un ripiego che esiste
 # davvero. (Verificato con client.models.list() sulla key del progetto.)
 FALLBACK_MODEL = "gpt-image-1"
+
+
+def _client() -> OpenAI:
+    """Crea il client OpenAI dedicato alle immagini (endpoint ufficiale)."""
+    if not settings.openai_api_key:
+        raise ImageGenError(
+            "OPENAI_API_KEY mancante nel file .env. La generazione di immagini "
+            "con IMAGE_BACKEND=openai richiede una chiave OpenAI valida "
+            "(servizio a pagamento)."
+        )
+    # Puntiamo ESPLICITAMENTE all'endpoint ufficiale così la richiesta non
+    # viene intercettata da LM Studio.
+    return OpenAI(
+        base_url="https://api.openai.com/v1",
+        api_key=settings.openai_api_key,
+    )
 
 
 def _map_size(model: str, wide: bool) -> str:
@@ -104,13 +165,14 @@ def _extract_bytes(resp) -> bytes:
     raise ImageGenError("Risposta API immagini senza dati utilizzabili.")
 
 
-def _generate(prompt: str, wide: bool = False) -> bytes:
-    """Genera un'immagine e ne restituisce i byte PNG.
+def _generate_openai(prompt: str, wide: bool) -> bytes:
+    """
+    Genera un'immagine con l'API OpenAI.
 
     Strategia:
       1) Prova con il modello configurato nel .env (settings.image_model).
       2) Se fallisce, STAMPA l'errore completo in console (diagnostica) e, se il
-         modello non era già dall-e-3, riprova col modello di ripiego.
+         modello non era già il ripiego, riprova col modello di ripiego.
       3) Se anche il ripiego fallisce, solleva ImageGenError con il dettaglio.
     """
     client = _client()
@@ -126,8 +188,8 @@ def _generate(prompt: str, wide: bool = False) -> bytes:
         print(f"[IMAGE_GEN] Errore con il modello '{primary}': "
               f"{type(e).__name__}: {e}")
 
-        # --- 2) Fallback automatico su dall-e-3 ------------------------------
-        # Ha senso solo se il modello configurato non era GIÀ dall-e-3.
+        # --- 2) Fallback automatico ------------------------------------------
+        # Ha senso solo se il modello configurato non era GIÀ il ripiego.
         if primary != FALLBACK_MODEL:
             print(f"[IMAGE_GEN] Provo il modello di ripiego '{FALLBACK_MODEL}'...")
             try:
@@ -142,8 +204,31 @@ def _generate(prompt: str, wide: bool = False) -> bytes:
                     f"'{FALLBACK_MODEL}'. Ultimo errore: {e2}"
                 ) from e2
 
-        # Il modello configurato era già dall-e-3: nessun ripiego possibile.
+        # Il modello configurato era già il ripiego: nessun altro tentativo.
         raise ImageGenError(f"Errore dall'API immagini ('{primary}'): {e}") from e
+
+
+# =============================================================================
+# DISPATCHER — instrada verso il backend configurato
+# =============================================================================
+def _generate(prompt: str, wide: bool = False) -> bytes:
+    """Genera un'immagine col backend scelto nel .env e ne restituisce i byte PNG."""
+    backend = settings.image_backend
+
+    if backend == "hf_api":
+        return _generate_hf(prompt, wide)
+    if backend == "openai":
+        return _generate_openai(prompt, wide)
+    if backend == "local":
+        # Punto di aggancio per la generazione locale (diffusers): quando verrà
+        # implementata basterà aggiungere qui _generate_local(prompt, wide).
+        raise ImageGenError(
+            "Il backend 'local' non è ancora implementato: usa IMAGE_BACKEND="
+            "hf_api oppure openai nel file .env."
+        )
+    raise ImageGenError(
+        f"IMAGE_BACKEND '{backend}' sconosciuto. Valori validi: hf_api, openai."
+    )
 
 
 # =============================================================================
@@ -170,5 +255,13 @@ def generate_map(description: str) -> bytes:
 
 
 def is_available() -> bool:
-    """True se è configurata una chiave OpenAI (per mostrare/nascondere i pulsanti)."""
-    return bool(settings.openai_api_key)
+    """
+    True se il backend configurato ha la sua chiave/token (per mostrare o
+    nascondere i pulsanti di generazione nel frontend).
+    """
+    backend = settings.image_backend
+    if backend == "hf_api":
+        return bool(settings.hf_token)
+    if backend == "openai":
+        return bool(settings.openai_api_key)
+    return False  # "local" (non implementato) o valore sconosciuto

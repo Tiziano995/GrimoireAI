@@ -35,9 +35,20 @@ class Settings(BaseSettings):
     llm_model: str = Field(default="qwen3-9b")
     llm_temperature: float = Field(default=0.7)
 
-    # --- OpenAI (immagini) ---
+    # --- Immagini (ritratti e mappe) ---
+    # Backend di generazione: "hf_api" (Hugging Face Inference API, default),
+    # "openai" (gpt-image via chiave OpenAI). "local" è riservato per il futuro
+    # (generazione con diffusers sul proprio PC).
+    image_backend: str = Field(default="hf_api")
+
+    # Hugging Face: token da https://huggingface.co/settings/tokens (ruolo Read)
+    # e modello text-to-image dell'Inference API.
+    hf_token: str = Field(default="")
+    hf_image_model: str = Field(default="black-forest-labs/FLUX.1-schnell")
+
+    # OpenAI (usato solo se IMAGE_BACKEND=openai).
     openai_api_key: str = Field(default="")
-    image_model: str = Field(default="dall-e-3")
+    image_model: str = Field(default="gpt-image-2")
 
     # --- Embeddings ---
     embedding_model: str = Field(default="BAAI/bge-m3")

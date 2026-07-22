@@ -39,7 +39,13 @@ pydantic-settings>=2.3.0          # Lettura tipizzata del file .env
 # --- Generazione PDF schede ---
 fpdf2>=2.7.9
 
-# --- Client OpenAI diretto (immagini DALL-E 3 / gpt-image-1) ---
+# --- Generazione immagini ---
+# Hugging Face Inference API (backend predefinito, FLUX.1-schnell) + PIL per
+# convertire l'immagine in PNG. Erano già dipendenze transitive di
+# sentence-transformers: le esplicitiamo perché ora le usiamo direttamente.
+huggingface_hub>=1.0
+pillow>=10.0
+# Client OpenAI diretto (backend alternativo: IMAGE_BACKEND=openai)
 openai>=1.40.0
 
 # --- Variabili d'ambiente ---
