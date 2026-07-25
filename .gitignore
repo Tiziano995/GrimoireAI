@@ -11,8 +11,16 @@ venv/
 data/vectorstores/
 
 # --- Manuali PDF (copyright) ---
-# Il SRD open-source può restare; i manuali personali no.
+# Il SRD è rilasciato da Wizards of the Coast sotto Creative Commons
+# Attribution 4.0: può restare nel repo. I manuali personali (Player's
+# Handbook, DM Guide, Monster Manual...) sono copyright: esclusi.
 data/manuals/**/*.pdf
+!data/manuals/srd/SRD_CC_v5.1_IT_d&d5e.pdf
+
+# --- Materiale di riferimento di terzi (non redistribuibile) ---
+# Mappe DnDavid: contenuto a pagamento (Patreon), solo per consultazione
+# personale durante lo sviluppo. ~1.3GB, mai da includere nel repo.
+data/MAPPE_ESEMPIO/
 
 # --- IDE / OS ---
 .vscode/

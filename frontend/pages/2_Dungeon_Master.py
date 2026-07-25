@@ -18,7 +18,10 @@ from data import loader as L
 from services.campaign import generate_campaign
 from services.npc import generate_npc
 from services.monster import generate_monster
-from services.image_gen import generate_portrait, generate_map, is_available as images_available
+from services.image_gen import (
+    generate_portrait, generate_map, generate_battle_map,
+    is_available as images_available,
+)
 from services import storage
 
 lang, session_id = setup_page("Dungeon Master — GrimoireAI", "🧙")
@@ -251,11 +254,25 @@ with tab_monster:
 with tab_map:
     if not images_available():
         st.warning(t("openai_required", lang))
+
+    map_type = st.radio(
+        t("map_type", lang),
+        [t("map_type_region", lang), t("map_type_battle", lang)],
+        horizontal=True, key="map_type",
+    )
+    is_battle = map_type == t("map_type_battle", lang)
+
+    placeholder = (
+        "es. Una cripta in rovina con altare centrale, colonne spezzate e trappole a lancia"
+        if is_battle else
+        "es. Un villaggio costiero con porto, taverna e faro su una scogliera"
+    )
     map_desc = st.text_area(t("map_description", lang), height=90, key="map_desc",
-                            placeholder="es. Un villaggio costiero con porto, taverna e faro su una scogliera")
+                            placeholder=placeholder)
     if st.button(t("generate_map", lang), type="primary",
                  disabled=not (map_desc and images_available())):
-        result = run_service(lang, generate_map, map_desc)
+        gen_fn = generate_battle_map if is_battle else generate_map
+        result = run_service(lang, gen_fn, map_desc)
         if result:
             st.session_state["dm_map"] = result
 

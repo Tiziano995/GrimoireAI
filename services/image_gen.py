@@ -27,6 +27,7 @@ import urllib.request
 from huggingface_hub import InferenceClient
 from huggingface_hub.errors import HfHubHTTPError
 from openai import OpenAI
+from PIL import Image, ImageDraw
 
 from rag.config import settings
 
@@ -38,12 +39,18 @@ class ImageGenError(Exception):
 # =============================================================================
 # BACKEND "hf_api" — Hugging Face Inference API
 # =============================================================================
-def _generate_hf(prompt: str, wide: bool) -> bytes:
+def _generate_hf(prompt: str, wide: bool, negative_prompt: str | None = None) -> bytes:
     """
     Genera un'immagine con l'Inference API di Hugging Face.
 
     text_to_image() restituisce una PIL Image: la convertiamo in PNG in memoria
     (io.BytesIO) per rispettare il contratto "bytes" del modulo.
+
+    negative_prompt: cosa evitare, passato come parametro DEDICATO dell'API
+    invece che come testo dentro il prompt principale ("no grid, no text...").
+    Scriverlo nel prompt positivo diluisce l'attenzione del modello sulla
+    descrizione vera e propria — con prompt lunghi/compositi (es. le mappe
+    da combattimento) la fedeltà ai dettagli richiesti ne risente.
     """
     if not settings.hf_token:
         raise ImageGenError(
@@ -56,7 +63,9 @@ def _generate_hf(prompt: str, wide: bool) -> bytes:
     width, height = (1536, 1024) if wide else (1024, 1024)
 
     try:
-        image = client.text_to_image(prompt, width=width, height=height)
+        image = client.text_to_image(
+            prompt, width=width, height=height, negative_prompt=negative_prompt,
+        )
     except HfHubHTTPError as e:
         # Traduciamo i codici HTTP più comuni in messaggi comprensibili.
         status = getattr(getattr(e, "response", None), "status_code", None)
@@ -75,6 +84,12 @@ def _generate_hf(prompt: str, wide: bool) -> bytes:
             raise ImageGenError(
                 "Token Hugging Face non valido o senza permessi: controlla "
                 "HF_TOKEN nel file .env."
+            ) from e
+        if status == 402:
+            raise ImageGenError(
+                "Crediti mensili gratuiti dell'Inference API di Hugging Face "
+                "esauriti. Riprovare al rinnovo mensile, oppure passare "
+                "temporaneamente a IMAGE_BACKEND=openai nel file .env."
             ) from e
         raise ImageGenError(f"Errore dall'Inference API (HTTP {status}): {e}") from e
     except Exception as e:
@@ -211,12 +226,18 @@ def _generate_openai(prompt: str, wide: bool) -> bytes:
 # =============================================================================
 # DISPATCHER — instrada verso il backend configurato
 # =============================================================================
-def _generate(prompt: str, wide: bool = False) -> bytes:
-    """Genera un'immagine col backend scelto nel .env e ne restituisce i byte PNG."""
+def _generate(prompt: str, wide: bool = False, negative_prompt: str | None = None) -> bytes:
+    """
+    Genera un'immagine col backend scelto nel .env e ne restituisce i byte PNG.
+
+    negative_prompt è supportato solo dal backend hf_api; l'API immagini di
+    OpenAI non ha un parametro equivalente, quindi viene ignorato lì (nessun
+    errore: è semplicemente una funzionalità che quel backend non offre).
+    """
     backend = settings.image_backend
 
     if backend == "hf_api":
-        return _generate_hf(prompt, wide)
+        return _generate_hf(prompt, wide, negative_prompt=negative_prompt)
     if backend == "openai":
         return _generate_openai(prompt, wide)
     if backend == "local":
@@ -245,13 +266,83 @@ def generate_portrait(description: str) -> bytes:
 
 
 def generate_map(description: str) -> bytes:
-    """Genera una mappa fantasy per il Dungeon Master."""
+    """Genera una mappa di ambientazione (regione, atlante) per il Dungeon Master."""
     prompt = (
-        f"Top-down fantasy RPG battle map / region map of {description}. "
+        f"Top-down fantasy RPG region map of {description}. "
         f"Detailed cartography, hand-drawn fantasy atlas style, parchment colors, "
         f"clear features, no text labels, suitable for tabletop role-playing."
     )
     return _generate(prompt, wide=True)
+
+
+# =============================================================================
+# MAPPA TATTICA DA COMBATTIMENTO — griglia sovrapposta in post-produzione
+# =============================================================================
+# I modelli di diffusione (FLUX, gpt-image) disegnano male i pattern
+# geometrici precisi come una griglia regolare: linee storte, spaziatura
+# irregolare. Per una griglia SEMPRE pulita, chiediamo all'AI solo
+# l'illustrazione (nessuna griglia nel prompt) e la disegniamo noi sopra con
+# Pillow: risultato affidabile e identico stile a ogni mappa.
+def _overlay_grid(png_bytes: bytes, cols: int = 20) -> bytes:
+    """
+    Sovrappone una griglia quadrata regolare a un'immagine PNG.
+
+    Le celle sono quadrate: `cols` fissa il numero di colonne, le righe si
+    calcolano di conseguenza in base al rapporto d'aspetto dell'immagine
+    (coerente con la convenzione D&D: ogni cella = 5 piedi).
+    """
+    img = Image.open(io.BytesIO(png_bytes)).convert("RGBA")
+    width, height = img.size
+    cell = width / cols
+    rows = round(height / cell)
+
+    # Disegniamo su un layer trasparente separato e lo componiamo sopra:
+    # così le linee sono semi-trasparenti e la texture sotto resta visibile,
+    # come nelle mappe di riferimento.
+    overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    # Alta opacità: le mappe di dungeon/interni hanno spesso zone in ombra
+    # molto scure, dove linee troppo trasparenti sparirebbero quasi del tutto.
+    line_color = (15, 15, 15, 160)
+    for c in range(cols + 1):
+        x = round(c * cell)
+        draw.line([(x, 0), (x, height)], fill=line_color, width=2)
+    for r in range(rows + 1):
+        y = round(r * cell)
+        draw.line([(0, y), (width, y)], fill=line_color, width=2)
+
+    combined = Image.alpha_composite(img, overlay).convert("RGB")
+    buf = io.BytesIO()
+    combined.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def generate_battle_map(description: str, grid_cols: int = 20) -> bytes:
+    """
+    Genera una mappa TATTICA da combattimento: inquadratura ravvicinata e
+    ortogonale di un'arena/stanza delimitata (non un paesaggio panoramico),
+    con effettiva griglia quadrata per il movimento a caselle.
+
+    La descrizione dell'utente va in testa al prompt e non compete con una
+    lista fissa di elementi generici: prompt lunghi e compositi riducono la
+    fedeltà ai dettagli richiesti (specialmente su modelli "veloci" come
+    FLUX.1-schnell). Solo l'inquadratura (vista dall'alto, area delimitata)
+    resta un vincolo fisso, perché è ciò che distingue una battle map da una
+    mappa di ambientazione.
+    """
+    prompt = (
+        f"A detailed top-down tactical RPG battle map: {description}. "
+        f"Close overhead orthographic view of a single enclosed combat arena "
+        f"with clear boundaries (walls or edges) — not a wide landscape. "
+        f"Hand-painted cartography style, dramatic lighting, suitable for "
+        f"tabletop miniature combat."
+    )
+    negative_prompt = (
+        "grid lines, text, numbers, letters, UI elements, watermark, "
+        "wide landscape, blurry, low detail"
+    )
+    raw = _generate(prompt, wide=False, negative_prompt=negative_prompt)
+    return _overlay_grid(raw, cols=grid_cols)
 
 
 def is_available() -> bool:

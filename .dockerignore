@@ -1,0 +1,31 @@
+# Ambiente locale: l'immagine installa le sue dipendenze da requirements.txt
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Segreti: mai nell'immagine, entra solo via env_file a runtime
+.env
+
+# Dati generati a runtime: persistono via volumi, non nell'immagine
+data/vectorstores/
+data/saves/
+data/manuals/uploaded/
+data/manuals_text/
+
+# Materiale di riferimento (non usato dal codice, ~1.3GB): rallenterebbe
+# ogni build trascinandolo nel contesto di trasferimento a Docker.
+data/MAPPE_ESEMPIO/
+
+# Controllo versione e documentazione (non servono al runtime)
+.git/
+.gitignore
+README.md
+DOCUMENTAZIONE.md
+SVILUPPO.md
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -124,6 +124,9 @@ TR = {
     "generate_portrait": {"it": "🎨 Genera Ritratto", "en": "🎨 Generate Portrait", "es": "🎨 Generar Retrato", "fr": "🎨 Générer le Portrait", "de": "🎨 Porträt generieren"},
     "generate_map": {"it": "🗺️ Genera Mappa", "en": "🗺️ Generate Map", "es": "🗺️ Generar Mapa", "fr": "🗺️ Générer la Carte", "de": "🗺️ Karte generieren"},
     "map_description": {"it": "Descrivi la mappa", "en": "Describe the map", "es": "Describe el mapa", "fr": "Décrivez la carte", "de": "Beschreibe die Karte"},
+    "map_type": {"it": "Tipo di mappa", "en": "Map type", "es": "Tipo de mapa", "fr": "Type de carte", "de": "Kartentyp"},
+    "map_type_region": {"it": "🏞️ Ambientazione", "en": "🏞️ Region", "es": "🏞️ Ambientación", "fr": "🏞️ Ambiance", "de": "🏞️ Umgebung"},
+    "map_type_battle": {"it": "⚔️ Combattimento (con griglia)", "en": "⚔️ Battle (with grid)", "es": "⚔️ Combate (con cuadrícula)", "fr": "⚔️ Combat (avec grille)", "de": "⚔️ Kampf (mit Raster)"},
     "openai_required": {"it": "Per generare immagini configura nel file .env la chiave del backend scelto: HF_TOKEN (Hugging Face) o OPENAI_API_KEY (OpenAI).", "en": "To generate images set the key for your backend in the .env file: HF_TOKEN (Hugging Face) or OPENAI_API_KEY (OpenAI).", "es": "Para generar imágenes configura en el archivo .env la clave del backend elegido: HF_TOKEN (Hugging Face) u OPENAI_API_KEY (OpenAI).", "fr": "Pour générer des images, configurez dans le fichier .env la clé du backend choisi : HF_TOKEN (Hugging Face) ou OPENAI_API_KEY (OpenAI).", "de": "Zum Generieren von Bildern den Schlüssel des gewählten Backends in der .env-Datei setzen: HF_TOKEN (Hugging Face) oder OPENAI_API_KEY (OpenAI)."},
 
     # --- Mostri ---

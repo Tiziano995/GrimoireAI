@@ -1,4 +1,4 @@
-# GrimoireAI 0.2.5 — Documentazione del Progetto
+# GrimoireAI — Documentazione del Progetto
 
 > Assistente AI per giochi di ruolo da tavolo, con RAG sui manuali, generazione
 > di contenuti (personaggi, NPC, mostri, campagne), immagini, persistenza e
@@ -55,14 +55,15 @@ Statistiche: **38 file**, **~3.600 righe** di Python, 4 file JSON di dati.
 | Componente | Tecnologia | Ruolo |
 |---|---|---|
 | Interfaccia | **Streamlit** | Web app multipagina |
-| LLM locale | **LM Studio + qwen2.5-7b-instruct** | Generazione testo/JSON |
+| LLM locale | **LM Studio** — due modelli supportati: **qwen2.5-7b-instruct** (default, veloce) o **google/gemma-4-e4b** (reasoning, più lento) | Generazione testo/JSON |
 | Orchestrazione AI | **LangChain (LCEL)** | Catene e prompt |
 | Embeddings | **BAAI/bge-m3** (HuggingFace) | Ricerca semantica multilingua |
 | Vector DB | **ChromaDB** | Indice dei manuali |
 | Validazione | **Pydantic v2** | Struttura degli output AI |
 | PDF | **fpdf2** | Esportazione schede |
-| Immagini | **OpenAI** (DALL·E 3 / gpt-image-1) | Ritratti e mappe (opzionale) |
+| Immagini | **Hugging Face Inference API** (FLUX.1-schnell, default) / **OpenAI** (gpt-image) | Ritratti e mappe (opzionale, backend selezionabile) |
 | Config | **pydantic-settings** | Lettura del `.env` |
+| Container | **Docker** (immagine CUDA) | Deploy riproducibile con GPU |
 
 ---
 
@@ -127,6 +128,13 @@ La scelta di design centrale:
 La funzione `search()` interroga **prima** i manuali dell'utente, **poi** il SRD,
 unendo i risultati senza duplicati. Così il programma non è mai "vuoto" e i
 manuali personali hanno priorità.
+
+I factory `get_base_vectorstore()`/`get_session_vectorstore()` sono cachati con
+`@lru_cache` (stesso pattern di `llm.py`/`embeddings.py`): prima venivano
+ricreati a ogni ricerca (fino a 8-10 volte per una singola generazione di
+scheda), ora una sola istanza per collection. Chi cancella una collection
+(`reset_session`, re-index forzato del SRD) invalida la cache con
+`.cache_clear()`.
 
 ### `rag/ingestion.py`
 Elabora i PDF: parsing (pypdf) → suddivisione in chunk sovrapposti
@@ -208,19 +216,40 @@ livello.
 
 ### Service di supporto
 - **`units.py`** — sistema imperiale/metrico. Doppio meccanismo: istruzione nel
-  prompt (genera già in metri/kg) + **rete di sicurezza** `convert_text()` che
+  prompt (genera già in metri/kg) + **rete di sicurezza** `convert_text()`/
+  `convert_stat_block()` (ricorsiva, per i blocchi statistiche annidati) che
   converte con regex eventuali "feet/pounds" rimasti (usa la convenzione D&D:
-  5 piedi = 1,5 m → 30 ft = 9 m).
+  5 piedi = 1,5 m → 30 ft = 9 m). Applicata a schede, NPC, mostri **e campagne**
+  (bestiario incluso).
 - **`storage.py`** (160 righe) — **persistenza**: salva/carica personaggi e
   campagne come JSON in `data/saves/`, con metadati per l'elenco. Permette di
   riprendere campagne e far crescere lo stesso PG (salvataggio sovrascritto sullo
   stesso id durante il level-up). Salva anche le immagini associate (ritratto,
   mappa).
-- **`image_gen.py`** — ritratti (PG/NPC) e mappe via OpenAI. Endpoint esplicito
-  `api.openai.com` per non essere intercettato da LM Studio. Restituisce byte
-  PNG; gestisce sia DALL·E 3 (URL) sia gpt-image-1 (base64).
+- **`image_gen.py`** — ritratti (PG/NPC) e mappe, backend selezionabile via
+  `IMAGE_BACKEND` nel `.env`: **`hf_api`** (default, Hugging Face Inference API,
+  modello FLUX.1-schnell, gratuito entro i rate limit mensili) oppure
+  **`openai`** (gpt-image-2 con fallback automatico a gpt-image-1). Gestisce
+  gli errori dell'Inference API con messaggi dedicati (429 → troppe richieste,
+  503 → modello in caricamento, 402 → crediti mensili gratuiti esauriti).
+  `"local"` è riservato come punto di aggancio futuro per la generazione con
+  diffusers. Restituisce sempre byte PNG, qualunque sia il backend. Due tipi
+  di mappa: **`generate_map()`** (ambientazione, formato panoramico) e
+  **`generate_battle_map()`** (mappa tattica da combattimento: inquadratura
+  ravvicinata di un'arena delimitata, e un'effettiva **griglia quadrata
+  sovrapposta in post-produzione** con Pillow — i modelli di diffusione
+  disegnano male le griglie geometriche via prompt, quindi l'AI genera solo
+  l'illustrazione e `_overlay_grid()` disegna le linee, sempre regolari). La
+  descrizione dell'utente va in testa al prompt senza elementi generici
+  concorrenti (riduce la fedeltà su prompt lunghi/compositi) e i vincoli
+  negativi ("no grid, no text...") passano dal parametro `negative_prompt`
+  dedicato dell'API invece che dal prompt principale.
 - **`pdf_export.py`** — esporta la scheda in PDF (fpdf2) con pulizia caratteri
   per compatibilità font.
+- **`_common.py`** — helper condivisi dai generatori (scheda/NPC/mostro/
+  campagna): `gather_context()` (raccolta RAG con dedup), `unit_block()`,
+  `normalize_subclass()`, `language_rule()`. Introdotto per eliminare la
+  duplicazione degli stessi blocchi in 4 file distinti.
 
 ---
 
@@ -232,7 +261,12 @@ livello.
 - **`i18n.py`** (168 righe) — traduzioni dell'interfaccia in 5 lingue + funzione
   `t(chiave, lingua)` con ripiego su inglese.
 - **`common.py`** — sidebar condivisa (lingua, sistema, **unità di misura**,
-  stato manuali) e inizializzazione della sessione.
+  stato manuali) e inizializzazione della sessione. Espone anche gli helper
+  usati da tutte le pagine: `setup_page()` (preambolo config+tema+sessione+
+  sidebar), `run_service()` (spinner + gestione errori uniforme attorno alle
+  chiamate ai servizi), `parchment_card()` (context manager per il riquadro a
+  tema), `render_sources()`, `render_stat_block()`, `choice_with_custom()`
+  (selettore con opzione "personalizzato"/"nessuna").
 - **`style.py`** — tema grafico "pergamena".
 
 ### Pagine
@@ -262,6 +296,13 @@ Questi sono i passaggi che mostrano il lavoro di ingegneria dietro il progetto:
 2. **Scelta del modello LLM** → qwen3.5-9b (reasoning) produceva risposte vuote
    (consumava i token a "ragionare") e saturava la VRAM da 12 GB. Passaggio a
    **qwen2.5-7b-instruct**: niente thinking, JSON diretto, ~20-30s a generazione.
+   Testato anche **google/gemma-4-e4b** come seconda opzione: a differenza di
+   qwen3.5-9b il suo reasoning non rompe la pipeline (LM Studio lo espone in un
+   campo separato, `reasoning_content`, mai mescolato nel `content` che viene
+   parsato), quindi **entrambi i modelli sono supportati e selezionabili** via
+   `LLM_MODEL` nel `.env`: qwen2.5-7b resta il default consigliato (più
+   veloce, ~20-30s), gemma-4-e4b è l'alternativa per chi preferisce un modello
+   più recente/con reasoning a costo di maggiore latenza (~45s).
 
 3. **Il modello ricopiava lo schema** → risolto con il *template da compilare*
    (segnaposto invece dello schema formale).
@@ -278,12 +319,72 @@ Questi sono i passaggi che mostrano il lavoro di ingegneria dietro il progetto:
 7. **Persistenza ed evoluzione del PG** → salvataggio su JSON e level-up che
    conserva l'identità del personaggio.
 
+8. **Vectorstore ricreato a ogni ricerca** → i factory Chroma non erano cachati:
+   fino a 8-10 istanze per una singola generazione, 2 a ogni rerun della sidebar.
+   Risolto con `@lru_cache` (stesso pattern di `llm.py`/`embeddings.py`) e
+   invalidazione esplicita nei punti che cancellano una collection.
+
+9. **Bug di consistenza: campagne senza conversione metrica** → a differenza di
+   NPC e mostri, `generate_campaign()` non applicava mai `convert_text()`: con
+   `unit_system="metric"` il bestiario di una campagna poteva restare in
+   piedi/libbre. Risolto allineando `campaign.py` agli altri generatori.
+
+10. **Ambiente Python duplicato/sbagliato** → il progetto non aveva un `.venv`
+    dedicato: a seconda del terminale l'app poteva avviarsi con l'interprete di
+    sistema (torch CPU-only → `Torch not compiled with CUDA enabled`, SRD non
+    caricato perché `has_any_manual()` inghiotte l'eccezione) o addirittura con
+    il venv di un progetto precedente/diverso (`C:\python\GRIMOIREAI`, senza
+    suffisso di versione, con solo il backend OpenAI e dipendenze rotte).
+    Risolto creando un `.venv` dedicato dentro la cartella del progetto, con
+    torch installato dalla build CUDA (`--index-url .../whl/cu128`).
+
+11. **Generazione immagini: errore di rete mascherato** → un bug nella stampa di
+    diagnostica del fallback (carattere `→` non codificabile dalla console
+    Windows/cp1252) faceva crashare l'`except` prima che il retry automatico
+    potesse scattare, nascondendo l'errore reale (un `APIConnectionError`
+    transitorio). Risolto sostituendo il carattere e verificando che il retry
+    funzioni davvero.
+
+12. **Mappe da combattimento: la griglia non si può chiedere all'AI** → le
+    mappe generate erano scene panoramiche di ambientazione, non arene
+    tattiche giocabili. Tentare di ottenere una griglia quadrata via prompt
+    è inaffidabile: i modelli di diffusione (FLUX, gpt-image) disegnano
+    pattern geometrici regolari con linee storte e spaziatura irregolare.
+    Risolto separando le responsabilità: il prompt chiede solo l'illustrazione
+    (arena delimitata + elementi tattici, esplicitamente "no grid"), poi
+    `_overlay_grid()` disegna la griglia in post-produzione con Pillow — linee
+    sempre perfettamente regolari, indipendentemente dal modello di immagini.
+    Anche l'opacità delle linee ha richiesto un secondo passaggio: il primo
+    tentativo (alpha 90/255) spariva nelle zone in ombra tipiche dei dungeon;
+    alzata a 160/255 con spessore 2px resta leggibile su qualunque sfondo.
+
+13. **Mappe da combattimento: fedeltà alla descrizione** → un prompt lungo con
+    una lista fissa di elementi generici ("raised platforms, obstacles,
+    cover...") competeva con la descrizione dell'utente invece di lasciarla
+    guidare la scena; le negazioni erano nel prompt positivo invece che nel
+    parametro `negative_prompt` dedicato dell'API. Risolto accorciando il
+    prompt (descrizione in testa, senza elementi concorrenti) e spostando le
+    negazioni nel parametro giusto. Verificato con un test A/B a parità di
+    descrizione: elementi richiesti chiaramente riconoscibili invece che
+    generici. Nota: FLUX.1-schnell (backend Hugging Face) resta
+    strutturalmente meno fedele al prompt di gpt-image (è un modello
+    "veloce/distillato" per design) — il fix aiuta entrambi i backend ma non
+    elimina questo divario tra modelli.
+
 ---
 
 ## 10. Come si avvia
 
+### In locale
 ```powershell
-# 1. Avvia LM Studio con qwen2.5-7b-instruct (server su 127.0.0.1:1234)
+# 0. (Una volta) crea il venv dedicato e installa le dipendenze:
+python -m venv .venv
+.venv\Scripts\activate
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+pip install -r requirements.txt
+# 1. Avvia LM Studio con uno dei due modelli supportati (server su 127.0.0.1:1234):
+#    qwen2.5-7b-instruct-1m (default, veloce) oppure google/gemma-4-e4b
+#    (reasoning, più lento) — si sceglie con LLM_MODEL nel .env
 # 2. (Una volta) indicizza il SRD:
 python setup_srd.py
 # 3. Avvia l'app:
@@ -291,17 +392,37 @@ python -m streamlit run frontend/Home.py
 # 4. Apri http://localhost:8501
 ```
 
+### Con Docker
+```bash
+cp .env.example .env      # compila i valori (modello LLM, token HF...)
+docker compose up --build
+```
+Immagine con supporto GPU (CUDA 12.8): richiede Docker Desktop con backend
+WSL2 e supporto GPU attivo. LM Studio resta un'app sull'host (non va
+dockerizzata): il container lo raggiunge tramite `host.docker.internal`,
+sovrascritto automaticamente nel `docker-compose.yml`. Vedi `README.md` per i
+dettagli (volumi persistenti, fallback senza GPU).
+
 ---
 
 ## 11. Stato e sviluppi futuri
 
-**Fatto:** dati JSON D&D 5e · RAG a due livelli con SRD · generazione scheda/NPC/
-mostri/campagna · multilingua (5 lingue) · unità di misura · persistenza ·
-level-up · immagini (con chiave OpenAI) · export PDF.
+**Fatto:** dati JSON D&D 5e · RAG a due livelli con SRD (vectorstore cachato) ·
+generazione scheda/NPC/mostri/campagna (conversione metrica coerente su tutti) ·
+multilingua (5 lingue) · unità di misura · persistenza · level-up · immagini
+(Hugging Face gratuito di default, OpenAI in alternativa) · export PDF ·
+ambiente `.venv` dedicato con CUDA · containerizzazione Docker con GPU ·
+**due modelli LLM locali supportati** (qwen2.5-7b-instruct, veloce/default, e
+google/gemma-4-e4b, reasoning/più lento), selezionabili con `LLM_MODEL` nel
+`.env` senza alcuna modifica di codice · **mappe da combattimento tattiche**
+con griglia quadrata (oltre alle mappe di ambientazione).
 
 **Da rifinire:**
 - Precisione dell'abbinamento incantesimo↔livello (pescare gli incantesimi dal
   SRD via RAG con il loro livello corretto).
-- Generazione immagini **locale** (Stable Diffusion / ComfyUI) come alternativa
-  gratuita a OpenAI.
+- Generazione immagini **locale** (diffusers) come backend `"local"`: il punto
+  di aggancio in `image_gen.py` esiste già, manca l'implementazione.
+- Confronto qualitativo (non solo di velocità) tra qwen2.5-7b e modelli con
+  reasoning come google/gemma-4-e4b) a parità di prompt, non solo su
+  velocità/affidabilità.
 - Altri sistemi di gioco oltre a D&D 5e (l'architettura JSON è già predisposta).

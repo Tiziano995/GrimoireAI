@@ -1,0 +1,34 @@
+services:
+
+  # --- GrimoireAI (Streamlit + RAG, tutto in un unico servizio) ---
+  grimoireai:
+    build: .
+    image: grimoireai
+    ports:
+      - "8501:8501"          # Dashboard Streamlit
+    env_file:
+      - .env                 # Modello LLM, chiavi immagini, parametri RAG...
+    environment:
+      # Dentro il container "localhost" è il container stesso: LM Studio gira
+      # sull'HOST (è un'app desktop, non va dockerizzata), quindi puntiamo a
+      # host.docker.internal invece del valore di LM_STUDIO_BASE_URL nel .env.
+      - LM_STUDIO_BASE_URL=http://host.docker.internal:1234/v1
+    extra_hosts:
+      # Su Linux "host.docker.internal" non è automatico come su Docker
+      # Desktop (Windows/Mac): questa riga lo rende disponibile ovunque.
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Indice vettoriale (SRD + manuali caricati), personaggi/campagne
+      # salvati, PDF caricati dall'utente: persistono fuori dal container.
+      - ./data/vectorstores:/app/data/vectorstores
+      - ./data/saves:/app/data/saves
+      - ./data/manuals/uploaded:/app/data/manuals/uploaded
+    deploy:
+      resources:
+        reservations:
+          devices:
+            # Richiede Docker Desktop con WSL2 (GPU support integrato) oppure,
+            # su Linux nativo, il pacchetto nvidia-container-toolkit.
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
